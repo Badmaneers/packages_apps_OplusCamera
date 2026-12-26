@@ -260,6 +260,32 @@
  
      :try_start_65
      invoke-virtual {p0}, Landroid/app/Activity;->getIntent()Landroid/content/Intent;
+--- a/com/oplus/camera/config/CameraConfig.smali	2026-12-26 18:37:18.829799484 +0530
++++ b/com/oplus/camera/config/CameraConfig.smali	2026-12-26 18:49:52.927924469 +0530
+@@ -231,6 +231,23 @@
+     .end annotation
+ 
+     .line 50
++    if-eqz p0, :cond_ff_skip
++
++    invoke-virtual {p0}, Landroid/hardware/camera2/CameraCharacteristics$Key;->getName()Ljava/lang/String;
++
++    move-result-object v0
++
++    invoke-static {v0}, Lcom/oplus/osense/FeatureFlagsCompat;->isForceEnabled(Ljava/lang/String;)Z
++
++    move-result v0
++
++    if-eqz v0, :cond_ff_skip
++
++    const/4 v0, 0x1
++
++    return v0
++
++    :cond_ff_skip
+     sget-object v0, Lcom/oplus/camera/config/CameraConfig;->sConfigDataBase:Lcom/oplus/camera/config/ConfigDataBase;
+ 
+     invoke-virtual {v0}, Lcom/oplus/camera/config/ConfigDataBase;->getProjectMap()Ljava/util/HashMap;
 --- a/com/oplus/camera/professional/a.smali	2026-12-26 18:37:18.838853083 +0530
 +++ b/com/oplus/camera/professional/a.smali	2026-12-26 18:02:23.680984522 +0530
 @@ -537,7 +537,7 @@
