@@ -66,6 +66,7 @@ java_genrule {
 android_app_import {
     name: "OplusCamera",
     apk: ":OplusCamera_prebuilt_apk",
+    default_dev_cert: true,
     privileged: true,
     system_ext_specific: true,
     dex_preopt: {
@@ -153,6 +154,7 @@ java_genrule {
 android_app_import {
     name: "OppoGallery2",
     apk: ":OppoGallery2_prebuilt_apk",
+    default_dev_cert: true,
     privileged: true,
     system_ext_specific: true,
     dex_preopt: {
