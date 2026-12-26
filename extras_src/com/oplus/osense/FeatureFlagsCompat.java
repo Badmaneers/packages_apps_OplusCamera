@@ -11,6 +11,7 @@ public final class FeatureFlagsCompat {
             return false;
         }
         return "com.oplus.feature.professional.raw.support".equals(keyName)
+                || "com.oplus.feature.open.parse.menu.panel".equals(keyName)
                 || "com.oplus.feature.portrait.filter.support".equals(keyName)
                 || "com.oplus.feature.portrait.neon.support".equals(keyName)
                 || "com.oplus.feature.front.supernight.support".equals(keyName)
