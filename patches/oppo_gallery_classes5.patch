@@ -1,0 +1,218 @@
+--- a/com/oplus/gallery/settingpage/SettingsActivity$SettingFragment.smali	2026-12-26 20:31:26.015185148 +0530
++++ b/com/oplus/gallery/settingpage/SettingsActivity$SettingFragment.smali	2026-12-26 20:15:26.815135530 +0530
+@@ -675,19 +675,13 @@
+ 
+     .line 14
+     :cond_4e
+-    invoke-static {}, Lcom/oplus/aiunit/vision/q10;->b()Lcom/oplus/gallery/business_lib/api/ICloudSyncProxyDM;
+-
+-    move-result-object v0
+-
+-    invoke-interface {v0}, Lcom/oplus/gallery/business_lib/api/ICloudSyncProxyDM;->I()Z
+-
+-    move-result v0
+-
+     const/4 v1, 0x0
+ 
+-    if-nez v0, :cond_5d
++    if-eqz v0, :cond_hide_cat
+ 
+-    .line 15
++    invoke-virtual {v0, v1}, Landroidx/preference/Preference;->setVisible(Z)V
++
++    :cond_hide_cat
+     invoke-virtual {p0, v2, v1}, Lcom/oplus/gallery/settingpage/SettingsActivity$SettingFragment;->i1(Landroidx/preference/Preference;Z)V
+ 
+     goto :goto_c2
+@@ -2889,12 +2883,7 @@
+ 
+     if-eqz v0, :cond_6c
+ 
+-    const-string v0, "feature_is_support_safe_box_album"
+-
+-    .line 15
+-    invoke-static {v0, v1, v1}, Lcom/oplus/aiunit/vision/r52;->d(Ljava/lang/String;ZZ)Z
+-
+-    move-result v0
++    const/4 v0, 0x0
+ 
+     .line 16
+     iget-object v3, p0, Lcom/oplus/gallery/settingpage/SettingsActivity$SettingFragment;->x:Lcom/coui/appcompat/preference/COUISwitchPreference;
+--- a/com/oplus/gallery/settingpage/SettingsAboutActivity$SettingsAboutFragment.smali	2026-12-26 20:31:26.310187297 +0530
++++ b/com/oplus/gallery/settingpage/SettingsAboutActivity$SettingsAboutFragment.smali	2026-12-26 20:13:16.769178832 +0530
+@@ -141,6 +141,14 @@
+ 
+     invoke-virtual {p0, p1}, Landroidx/preference/PreferenceFragmentCompat;->addPreferencesFromResource(I)V
+ 
++    const-string p1, "pref_key_open_source_licenses"
++
++    invoke-virtual {p0, p1}, Landroidx/preference/PreferenceFragmentCompat;->findPreference(Ljava/lang/CharSequence;)Landroidx/preference/Preference;
++
++    move-result-object p1
++
++    invoke-static {p1}, Lcom/oplus/osense/AboutGithubCompat;->setupPref(Ljava/lang/Object;)V
++
+     const-string p1, "pref_app_info"
+ 
+     .line 3
+@@ -496,63 +504,15 @@
+ 
+     .line 14
+     :cond_d1
+-    new-instance v9, Landroid/os/Bundle;
+-
+-    invoke-direct {v9}, Landroid/os/Bundle;-><init>()V
+-
+-    const/4 v0, -0x1
+-
+-    const-string v1, "key_title"
+-
+-    .line 15
+-    invoke-virtual {v9, v1, v0}, Landroid/os/Bundle;->putInt(Ljava/lang/String;I)V
+-
+-    const-string v0, "key_url"
+-
+-    const-string v1, "file:///android_asset/open_source_licenses.html"
+-
+-    .line 16
+-    invoke-virtual {v9, v0, v1}, Landroid/os/Bundle;->putString(Ljava/lang/String;Ljava/lang/String;)V
+-
+-    .line 17
+-    new-instance v10, Lcom/oplus/aiunit/vision/pna;
+-
+-    const-string v0, "router://base/common_web_activity"
+-
+-    invoke-direct {v10, v0}, Lcom/oplus/aiunit/vision/pna;-><init>(Ljava/lang/String;)V
+-
+-    const/4 v11, 0x0
+-
+-    const/4 v12, 0x0
+-
+-    const/4 v13, 0x0
+-
+-    const/4 v14, 0x0
+-
+-    const/4 v15, 0x0
+-
+-    const/16 v16, 0xf8
+-
+-    .line 18
+-    new-instance v0, Lcom/oplus/aiunit/vision/buc$a;
+-
+-    move-object v7, v0
+-
+-    move-object/from16 v8, p0
+-
+-    invoke-direct/range {v7 .. v16}, Lcom/oplus/aiunit/vision/buc$a;-><init>(Ljava/lang/Object;Landroid/os/Bundle;Lcom/oplus/aiunit/vision/pna;Ljava/lang/Integer;Landroid/os/Bundle;ZZLkotlin/jvm/functions/Function1;I)V
+-
+-    .line 19
+-    invoke-virtual {v0}, Lcom/oplus/aiunit/vision/buc$a;->b()V
++    invoke-virtual/range {p0 .. p0}, Landroidx/fragment/app/Fragment;->getActivity()Landroidx/fragment/app/FragmentActivity;
+ 
+-    .line 20
+-    sget-object v0, Lcom/oplus/aiunit/vision/v9c;->INSTANCE:Lcom/oplus/aiunit/vision/v9c;
++    move-result-object v0
+ 
+-    sget-object v1, Lcom/oplus/aiunit/vision/k9c;->INSTANCE:Lcom/oplus/aiunit/vision/k9c;
++    invoke-static {v0}, Lcom/oplus/osense/AboutGithubCompat;->showDialog(Landroid/app/Activity;)V
+ 
+-    invoke-virtual {v0, v6, v1}, Lcom/oplus/aiunit/vision/v9c;->a(Ljava/lang/String;Lkotlin/jvm/functions/Function1;)V
++    const/4 v0, 0x1
+ 
+-    goto :goto_12b
++    return v0
+ 
+     :sswitch_104
+     const-string v1, "pref_function_key"
+--- a/com/oplus/gallery/pictureeditorpage/PictureEditorDM.smali	2026-12-26 20:31:26.593189359 +0530
++++ b/com/oplus/gallery/pictureeditorpage/PictureEditorDM.smali	2026-12-26 20:22:13.882130168 +0530
+@@ -29,56 +29,8 @@
+ 
+     invoke-static {p2, p0}, Lkotlin/jvm/internal/Intrinsics;->checkNotNullParameter(Ljava/lang/Object;Ljava/lang/String;)V
+ 
+-    const-string p0, "WallpaperSetUtil"
++    invoke-static {p1, p2}, Lcom/oplus/osense/WallpaperCompat;->setWallpaper(Landroid/app/Activity;Landroid/net/Uri;)V
+ 
+-    .line 1
+-    :try_start_c
+-    invoke-static {p1}, Landroid/app/WallpaperManager;->getInstance(Landroid/content/Context;)Landroid/app/WallpaperManager;
+-
+-    move-result-object v0
+-
+-    if-nez v0, :cond_19
+-
+-    const-string/jumbo p1, "setWallPaper, mWallpaperManager is null"
+-
+-    .line 2
+-    invoke-static {p0, p1}, Lcom/oplus/aiunit/vision/ms4;->m(Ljava/lang/String;Ljava/lang/String;)V
+-
+-    goto :goto_33
+-
+-    .line 3
+-    :cond_19
+-    invoke-virtual {v0, p2}, Landroid/app/WallpaperManager;->getCropAndSetWallpaperIntent(Landroid/net/Uri;)Landroid/content/Intent;
+-
+-    move-result-object p2
+-
+-    const-string v0, "from"
+-
+-    .line 4
+-    sget-object v1, Lcom/oplus/aiunit/vision/o82;->a:Landroid/content/Context;
+-
+-    invoke-virtual {v1}, Landroid/content/Context;->getPackageName()Ljava/lang/String;
+-
+-    move-result-object v1
+-
+-    invoke-virtual {p2, v0, v1}, Landroid/content/Intent;->putExtra(Ljava/lang/String;Ljava/lang/String;)Landroid/content/Intent;
+-
+-    .line 5
+-    invoke-virtual {p1, p2}, Landroid/app/Activity;->startActivity(Landroid/content/Intent;)V
+-    :try_end_2b
+-    .catch Ljava/lang/Exception; {:try_start_c .. :try_end_2b} :catch_2c
+-
+-    goto :goto_33
+-
+-    :catch_2c
+-    move-exception p1
+-
+-    const-string/jumbo p2, "setWallpaperSystem:exception = "
+-
+-    .line 6
+-    invoke-static {p2, p1, p0}, Lcom/oplus/aiunit/vision/l60;->c(Ljava/lang/String;Ljava/lang/Exception;Ljava/lang/String;)V
+-
+-    :goto_33
+     return-void
+ .end method
+ 
+--- a/com/oplus/aiunit/vision/py9.smali	2026-12-26 20:31:26.885191487 +0530
++++ b/com/oplus/aiunit/vision/py9.smali	2026-12-26 20:26:24.746975685 +0530
+@@ -150,14 +150,6 @@
+     .line 26
+     invoke-static/range {v0 .. v6}, Lcom/oplus/aiunit/vision/py9;->a(Ljava/util/Map;IJZZZ)V
+ 
+-    .line 27
+-    sget v1, Lcom/oplus/gallery/basebiz/R$id;->action_encrypt:I
+-
+-    const-wide/32 v2, 0x8000
+-
+-    .line 28
+-    invoke-static/range {v0 .. v6}, Lcom/oplus/aiunit/vision/py9;->a(Ljava/util/Map;IJZZZ)V
+-
+     .line 29
+     sget v1, Lcom/oplus/gallery/photo_page/R$id;->action_more:I
+ 
+--- a/com/oplus/aiunit/vision/zw9.smali	2026-12-26 20:31:27.179193629 +0530
++++ b/com/oplus/aiunit/vision/zw9.smali	2026-12-26 20:26:24.846976421 +0530
+@@ -93,11 +93,7 @@
+ 
+     invoke-static/range {v0 .. v5}, Lcom/oplus/aiunit/vision/d60;->c(Lcom/oplus/gallery/photo_page/viewmodel/dataloading/PhotoItemViewData;Ljava/lang/String;Lcom/oplus/aiunit/vision/ok7;Ljava/lang/String;Lkotlin/jvm/functions/Function0;Ljava/lang/String;)V
+ 
+-    .line 1
+-    iget-object p1, p0, Lcom/oplus/aiunit/vision/ns9;->c:Lcom/oplus/gallery/photo_page/viewmodel/PhotoViewModel;
+-
+-    .line 2
+-    invoke-virtual {p1}, Lcom/oplus/gallery/photo_page/viewmodel/PhotoViewModel;->Q()Lcom/oplus/aiunit/vision/zd9;
++    return-void
+ 
+     move-result-object p1
+ 
