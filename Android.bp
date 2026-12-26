@@ -18,7 +18,7 @@ java_library {
     },
 }
 
-genrule {
+java_genrule {
     name: "OplusCamera_prebuilt_apk",
     srcs: [
         "parts/OplusCamera_orig.apk.part00",
@@ -101,7 +101,7 @@ java_library {
     },
 }
 
-genrule {
+java_genrule {
     name: "OppoGallery2_prebuilt_apk",
     srcs: [
         "parts/OppoGallery2_orig.apk.part00",
