@@ -1,0 +1,10 @@
+//
+// SPDX-License-Identifier: Apache-2.0
+//
+
+java_library {
+    name: "oplus_camera_compat",
+    srcs: ["src/**/*.java"],
+    platform_apis: true,
+    installable: true,
+}
