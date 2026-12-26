@@ -1,14 +1,21 @@
 package com.oplus.osense;
 
+import android.graphics.Bitmap;
+import android.graphics.Matrix;
+import android.os.Handler;
+import android.os.Looper;
+import java.lang.reflect.Field;
+import java.lang.reflect.Method;
 import java.nio.ByteBuffer;
 import java.nio.ByteOrder;
 
 /**
  * Fixes MT6769 HAL RAW16 DNG output where the P1 ISP writes a linear 2040x1536
  * Bayer frame into an 8160x6144 buffer (leaving 15/16 zero-filled).
- * Rewrites the TIFF/DNG dimensions and strip tags to 2040x1536 while preserving
- * all calibration metadata (CFAPattern=GBRG, BlackLevel, WhiteLevel, ColorMatrix, etc.).
- * If the buffer is not zero-padded (e.g. true full-res RAW), passes through untouched.
+ * Rewrites the TIFF/DNG dimensions, strip tags, DefaultCrop, ActiveArea, and
+ * OpcodeList2 GainMap rects to 2040x1536 while preserving all calibration tags.
+ * Also skips saving the broken paired null.jpg, spins the shutter ring during
+ * RAW capture, and updates the circular preview thumbnail from the clean DNG.
  */
 public final class DngWriterCompat {
     private static final int FULL_W = 8160;
@@ -18,7 +25,18 @@ public final class DngWriterCompat {
     private static final int REAL_BYTES = REAL_W * REAL_H * 2; // 6,266,880
     private static final int FULL_BYTES = FULL_W * FULL_H * 2; // 100,270,080
 
+    private static final int[] GAMMA_LUT = new int[1024];
+    private static final Handler MAIN_HANDLER = new Handler(Looper.getMainLooper());
     private static volatile long lastFixedDngMs = 0L;
+    private static volatile int spinnerSeq = 0;
+
+    static {
+        for (int i = 0; i < 1024; i++) {
+            double v = i / 1023.0;
+            int g = (int) Math.round(Math.pow(v, 1.0 / 2.2) * 255.0);
+            GAMMA_LUT[i] = g < 0 ? 0 : (g > 255 ? 255 : g);
+        }
+    }
 
     private DngWriterCompat() {}
 
@@ -42,6 +60,115 @@ public final class DngWriterCompat {
             return true;
         }
         return false;
+    }
+
+    /**
+     * Starts the spinning shutter ring when PRO RAW capture begins.
+     */
+    public static void onProShutterStart(final Object mode) {
+        if (mode == null) {
+            return;
+        }
+        try {
+            Method w2 = mode.getClass().getMethod("w2");
+            Object isRaw = w2.invoke(mode);
+            if (!(isRaw instanceof Boolean) || !((Boolean) isRaw).booleanValue()) {
+                return;
+            }
+            final int mySeq = ++spinnerSeq;
+            MAIN_HANDLER.post(new Runnable() {
+                @Override
+                public void run() {
+                    setShutterButtonState(mode, 4, "button_color_inside_none");
+                }
+            });
+            // Safety fallback: stop spinner after 10s if capture is aborted
+            MAIN_HANDLER.postDelayed(new Runnable() {
+                @Override
+                public void run() {
+                    if (spinnerSeq == mySeq) {
+                        setShutterButtonState(mode, 1, "button_color_inside_none");
+                    }
+                }
+            }, 10000L);
+        } catch (Throwable ignored) {}
+    }
+
+    /**
+     * Stops the spinning shutter ring and updates the circular preview thumbnail
+     * directly from the fixed 2040x1536 DNG without saving null.jpg.
+     */
+    public static void onRawDngReady(final Object mode, final byte[] fixedDng) {
+        if (mode == null || fixedDng == null) {
+            return;
+        }
+        try {
+            spinnerSeq++;
+            final Bitmap thumb = renderDngThumbnail(fixedDng);
+            MAIN_HANDLER.post(new Runnable() {
+                @Override
+                public void run() {
+                    setShutterButtonState(mode, 1, "button_color_inside_none");
+                    if (thumb != null) {
+                        updateThumbnailView(mode, thumb);
+                    }
+                }
+            });
+        } catch (Throwable ignored) {}
+    }
+
+    private static void setShutterButtonState(Object mode, int state, String insideColor) {
+        try {
+            Object ui = getFieldValue(mode, "t1.i", "L");
+            if (ui == null) {
+                return;
+            }
+            Class<?> shutterParamCls = Class.forName("e3.j", false, mode.getClass().getClassLoader());
+            Object param = shutterParamCls.getDeclaredConstructor().newInstance();
+            Field aField = shutterParamCls.getDeclaredField("a");
+            aField.setAccessible(true);
+            aField.setInt(param, state);
+            Field bField = shutterParamCls.getDeclaredField("b");
+            bField.setAccessible(true);
+            bField.set(param, insideColor);
+
+            Method a1 = ui.getClass().getMethod("a1", shutterParamCls);
+            a1.invoke(ui, param);
+        } catch (Throwable ignored) {}
+    }
+
+    private static void updateThumbnailView(Object mode, Bitmap thumb) {
+        try {
+            Object ui = getFieldValue(mode, "t1.i", "L");
+            if (ui == null) {
+                return;
+            }
+            Object control = getFieldValue(ui, "c3.v", "j");
+            if (control == null) {
+                return;
+            }
+            Object thumbView = getFieldValue(control, "com.oplus.camera.ui.control.d", "O");
+            if (thumbView == null) {
+                return;
+            }
+            Method setThumb = thumbView.getClass().getMethod("c", Bitmap.class, int.class);
+            setThumb.invoke(thumbView, thumb, 2);
+        } catch (Throwable ignored) {}
+    }
+
+    private static Object getFieldValue(Object obj, String className, String fieldName) {
+        try {
+            Class<?> cls = obj.getClass();
+            while (cls != null) {
+                if (cls.getName().equals(className)) {
+                    Field f = cls.getDeclaredField(fieldName);
+                    f.setAccessible(true);
+                    return f.get(obj);
+                }
+                cls = cls.getSuperclass();
+            }
+        } catch (Throwable ignored) {}
+        return null;
     }
 
     public static byte[] fixDng(byte[] dng) {
@@ -103,7 +230,6 @@ public final class DngWriterCompat {
                     opcodeList2Off = val;
                     opcodeList2Len = count;
                 }
-                // Unused variable suppression
                 if (type == -1) {
                     return dng;
                 }
@@ -150,7 +276,6 @@ public final class DngWriterCompat {
                 bb.putInt(defaultCropSizeOff + 4, REAL_H);
             }
             if (activeAreaOff > 0 && activeAreaOff + 16 <= dng.length) {
-                // ActiveArea order: top, left, bottom, right
                 bb.putInt(activeAreaOff, 0);
                 bb.putInt(activeAreaOff + 4, 0);
                 bb.putInt(activeAreaOff + 8, REAL_H);
@@ -166,7 +291,6 @@ public final class DngWriterCompat {
                     int opId = op.getInt(pos);
                     int opSize = op.getInt(pos + 12);
                     if (opId == 9 && opSize >= 16 && pos + 32 <= opcodeList2Len) {
-                        // GainMap: top, left, bottom, right at +16..+31
                         int bottom = op.getInt(pos + 24);
                         int right = op.getInt(pos + 28);
                         if (bottom == FULL_H && right == FULL_W) {
@@ -186,5 +310,94 @@ public final class DngWriterCompat {
         } catch (Throwable t) {
             return dng;
         }
+    }
+
+    private static Bitmap renderDngThumbnail(byte[] dng) {
+        try {
+            if (dng.length < 16) return null;
+            ByteOrder order = (dng[0] == 'I' && dng[1] == 'I') ? ByteOrder.LITTLE_ENDIAN : ByteOrder.BIG_ENDIAN;
+            ByteBuffer bb = ByteBuffer.wrap(dng).order(order);
+            int ifdOff = bb.getInt(4);
+            int entryCount = bb.getShort(ifdOff) & 0xFFFF;
+            int w = REAL_W, h = REAL_H, stripOff = -1, orient = 1;
+            int black = 64, white = 1023, neutralOff = -1;
+            for (int i = 0; i < entryCount; i++) {
+                int off = ifdOff + 2 + i * 12;
+                int tag = bb.getShort(off) & 0xFFFF;
+                int type = bb.getShort(off + 2) & 0xFFFF;
+                int count = bb.getInt(off + 4);
+                int val = bb.getInt(off + 8);
+                if (tag == 256) w = val;
+                else if (tag == 257) h = val;
+                else if (tag == 273) stripOff = val;
+                else if (tag == 274) orient = (type == 3) ? (bb.getShort(off + 8) & 0xFFFF) : val;
+                else if (tag == 50714 && type == 5 && val > 0 && val + 8 <= dng.length) {
+                    int den = bb.getInt(val + 4);
+                    if (den > 0) black = bb.getInt(val) / den;
+                } else if (tag == 50717 && count == 1 && val > black) white = val;
+                else if (tag == 50728 && type == 5 && count == 3) neutralOff = val;
+            }
+            if (stripOff <= 0 || w < 8 || h < 8 || stripOff + w * h * 2 > dng.length) {
+                return null;
+            }
+            float rGain = 1.8f, bGain = 1.3f;
+            if (neutralOff > 0 && neutralOff + 24 <= dng.length) {
+                float rn = getRat(bb, neutralOff);
+                float gn = getRat(bb, neutralOff + 8);
+                float bn = getRat(bb, neutralOff + 16);
+                if (rn > 0.05f && gn > 0.05f && bn > 0.05f) {
+                    rGain = gn / rn;
+                    bGain = gn / bn;
+                }
+            }
+            // Fast 4x downsample (2x2 Bayer pairs skipped by 4) -> 255x192 thumbnail
+            int step = 8;
+            int tw = w / step;
+            int th = h / step;
+            int[] pixels = new int[tw * th];
+            float invRange = 1023.0f / Math.max(1, white - black);
+            float exposure = 1.8f;
+            float rScale = invRange * rGain * exposure;
+            float gScale = invRange * exposure;
+            float bScale = invRange * bGain * exposure;
+            int rowBytes = w * 2;
+            for (int y = 0; y < th; y++) {
+                int r0 = stripOff + (y * step) * rowBytes;
+                int r1 = r0 + rowBytes;
+                int dst = y * tw;
+                for (int x = 0; x < tw; x++) {
+                    int c = (x * step) * 2;
+                    int g1 = ((dng[r0 + c] & 0xFF) | ((dng[r0 + c + 1] & 0xFF) << 8)) - black;
+                    int b  = ((dng[r0 + c + 2] & 0xFF) | ((dng[r0 + c + 3] & 0xFF) << 8)) - black;
+                    int r  = ((dng[r1 + c] & 0xFF) | ((dng[r1 + c + 1] & 0xFF) << 8)) - black;
+                    int g2 = ((dng[r1 + c + 2] & 0xFF) | ((dng[r1 + c + 3] & 0xFF) << 8)) - black;
+                    int ri = r <= 0 ? 0 : Math.min(1023, (int) (r * rScale));
+                    int gi = (g1 + g2) <= 0 ? 0 : Math.min(1023, (int) (((g1 + g2) * 0.5f) * gScale));
+                    int bi = b <= 0 ? 0 : Math.min(1023, (int) (b * bScale));
+                    pixels[dst + x] = 0xFF000000 | (GAMMA_LUT[ri] << 16) | (GAMMA_LUT[gi] << 8) | GAMMA_LUT[bi];
+                }
+            }
+            Bitmap bmp = Bitmap.createBitmap(pixels, tw, th, Bitmap.Config.ARGB_8888);
+            int rot = 0;
+            if (orient == 6) rot = 90;
+            else if (orient == 3) rot = 180;
+            else if (orient == 8) rot = 270;
+            if (rot != 0) {
+                Matrix m = new Matrix();
+                m.postRotate(rot);
+                Bitmap rotated = Bitmap.createBitmap(bmp, 0, 0, tw, th, m, false);
+                bmp.recycle();
+                return rotated;
+            }
+            return bmp;
+        } catch (Throwable t) {
+            return null;
+        }
+    }
+
+    private static float getRat(ByteBuffer bb, int off) {
+        int num = bb.getInt(off);
+        int den = bb.getInt(off + 4);
+        return den == 0 ? 0f : (num / (float) den);
     }
 }
