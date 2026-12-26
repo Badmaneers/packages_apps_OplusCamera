@@ -4,6 +4,7 @@ import android.graphics.Bitmap;
 import android.graphics.Matrix;
 import android.os.Handler;
 import android.os.Looper;
+import android.util.Log;
 import java.lang.reflect.Field;
 import java.lang.reflect.Method;
 import java.nio.ByteBuffer;
@@ -14,10 +15,11 @@ import java.nio.ByteOrder;
  * Bayer frame into an 8160x6144 buffer (leaving 15/16 zero-filled).
  * Rewrites the TIFF/DNG dimensions, strip tags, DefaultCrop, ActiveArea, and
  * OpcodeList2 GainMap rects to 2040x1536 while preserving all calibration tags.
- * Also skips saving the broken paired null.jpg, spins the shutter ring during
- * RAW capture, and updates the circular preview thumbnail from the clean DNG.
+ * Also skips saving the broken paired null.jpg and updates the circular preview
+ * thumbnail directly from the clean fixed DNG.
  */
 public final class DngWriterCompat {
+    private static final String TAG = "DngWriterCompat";
     private static final int FULL_W = 8160;
     private static final int FULL_H = 6144;
     private static final int REAL_W = 2040;
@@ -28,7 +30,6 @@ public final class DngWriterCompat {
     private static final int[] GAMMA_LUT = new int[1024];
     private static final Handler MAIN_HANDLER = new Handler(Looper.getMainLooper());
     private static volatile long lastFixedDngMs = 0L;
-    private static volatile int spinnerSeq = 0;
 
     static {
         for (int i = 0; i < 1024; i++) {
@@ -63,97 +64,52 @@ public final class DngWriterCompat {
     }
 
     /**
-     * Starts the spinning shutter ring when PRO RAW capture begins.
-     */
-    public static void onProShutterStart(final Object mode) {
-        if (mode == null) {
-            return;
-        }
-        try {
-            Method w2 = mode.getClass().getMethod("w2");
-            Object isRaw = w2.invoke(mode);
-            if (!(isRaw instanceof Boolean) || !((Boolean) isRaw).booleanValue()) {
-                return;
-            }
-            final int mySeq = ++spinnerSeq;
-            MAIN_HANDLER.post(new Runnable() {
-                @Override
-                public void run() {
-                    setShutterButtonState(mode, 4, "button_color_inside_none");
-                }
-            });
-            // Safety fallback: stop spinner after 10s if capture is aborted
-            MAIN_HANDLER.postDelayed(new Runnable() {
-                @Override
-                public void run() {
-                    if (spinnerSeq == mySeq) {
-                        setShutterButtonState(mode, 1, "button_color_inside_none");
-                    }
-                }
-            }, 10000L);
-        } catch (Throwable ignored) {}
-    }
-
-    /**
-     * Stops the spinning shutter ring and updates the circular preview thumbnail
-     * directly from the fixed 2040x1536 DNG without saving null.jpg.
+     * Updates the circular preview thumbnail directly from the fixed 2040x1536 DNG
+     * without saving null.jpg or blocking the shutter button state.
      */
     public static void onRawDngReady(final Object mode, final byte[] fixedDng) {
         if (mode == null || fixedDng == null) {
             return;
         }
         try {
-            spinnerSeq++;
             final Bitmap thumb = renderDngThumbnail(fixedDng);
-            MAIN_HANDLER.post(new Runnable() {
-                @Override
-                public void run() {
-                    setShutterButtonState(mode, 1, "button_color_inside_none");
-                    if (thumb != null) {
+            Log.i(TAG, "onRawDngReady: len=" + fixedDng.length + " thumb=" + (thumb != null ? (thumb.getWidth() + "x" + thumb.getHeight()) : "null"));
+            if (thumb != null) {
+                MAIN_HANDLER.post(new Runnable() {
+                    @Override
+                    public void run() {
                         updateThumbnailView(mode, thumb);
                     }
-                }
-            });
-        } catch (Throwable ignored) {}
-    }
-
-    private static void setShutterButtonState(Object mode, int state, String insideColor) {
-        try {
-            Object ui = getFieldValue(mode, "t1.i", "L");
-            if (ui == null) {
-                return;
+                });
             }
-            Class<?> shutterParamCls = Class.forName("e3.j", false, mode.getClass().getClassLoader());
-            Object param = shutterParamCls.getDeclaredConstructor().newInstance();
-            Field aField = shutterParamCls.getDeclaredField("a");
-            aField.setAccessible(true);
-            aField.setInt(param, state);
-            Field bField = shutterParamCls.getDeclaredField("b");
-            bField.setAccessible(true);
-            bField.set(param, insideColor);
-
-            Method a1 = ui.getClass().getMethod("a1", shutterParamCls);
-            a1.invoke(ui, param);
-        } catch (Throwable ignored) {}
+        } catch (Throwable t) {
+            Log.w(TAG, "onRawDngReady failed: " + t);
+        }
     }
 
     private static void updateThumbnailView(Object mode, Bitmap thumb) {
         try {
             Object ui = getFieldValue(mode, "t1.i", "L");
             if (ui == null) {
+                Log.w(TAG, "updateThumbnailView: ui is null");
                 return;
             }
             Object control = getFieldValue(ui, "c3.v", "j");
             if (control == null) {
+                Log.w(TAG, "updateThumbnailView: control is null (ui=" + ui.getClass().getName() + ")");
                 return;
             }
             Object thumbView = getFieldValue(control, "com.oplus.camera.ui.control.d", "O");
             if (thumbView == null) {
+                Log.w(TAG, "updateThumbnailView: thumbView is null");
                 return;
             }
             Method setThumb = thumbView.getClass().getMethod("c", Bitmap.class, int.class);
             setThumb.invoke(thumbView, thumb, 2);
-        } catch (Throwable ignored) {}
+            Log.i(TAG, "updateThumbnailView: updated ThumbImageView");
+        } catch (Throwable t) {
+            Log.w(TAG, "updateThumbnailView failed: " + t);
+        }
     }
 
     private static Object getFieldValue(Object obj, String className, String fieldName) {

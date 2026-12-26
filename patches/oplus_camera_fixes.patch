@@ -650,17 +650,8 @@ diff -ruN smali_orig/j2/a.smali smali1/j2/a.smali
      invoke-virtual {v5}, Ljava/util/ArrayList;->clear()V
 diff -ruN smali_orig/j2/v.smali smali1/j2/v.smali
 --- smali_orig/j2/v.smali	2026-12-26 18:37:18.941340069 +0530
-+++ smali1/j2/v.smali	2026-12-26 19:44:06.703237221 +0530
-@@ -4932,6 +4932,8 @@
- .method public final f3()Z
-     .registers 10
- 
-+    invoke-static {p0}, Lcom/oplus/osense/DngWriterCompat;->onProShutterStart(Ljava/lang/Object;)V
-+
-     iget-object v0, p0, Lj2/v;->H0:Lcom/oplus/camera/professional/a;
- 
-     const/4 v1, 0x0
-@@ -7686,6 +7688,12 @@
++++ smali1/j2/v.smali	2026-12-26 19:47:58.043944847 +0530
+@@ -7686,6 +7686,12 @@
  
      move-result-object v3
  
