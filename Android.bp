@@ -46,7 +46,7 @@ java_genrule {
         "[ \"$$expected\" = \"$$actual\" ] || (echo 'SHA256 mismatch for OplusCamera_orig.apk!' && exit 1); " +
         "python3 -c \"import zipfile; z=zipfile.ZipFile('$$WORK/orig.apk'); open('$$WORK/classes_orig.dex','wb').write(z.read('classes.dex'))\"; " +
         "java -jar $(location tools/baksmali.jar) d $$WORK/classes_orig.dex -o $$WORK/smali; " +
-        "(cd $$WORK/smali && patch -p1 < $(location patches/oplus_camera_fixes.patch)); " +
+        "patch -d $$WORK/smali -p1 < $(location patches/oplus_camera_fixes.patch); " +
         "java -jar $(location tools/smali.jar) a --api 29 $$WORK/smali -o $$WORK/classes.dex; " +
         "$(location d8) --min-api 28 --output $$WORK/dex3 $(location :oplus_camera_compat{.jar}); " +
         "python3 -c \"" +
@@ -132,10 +132,10 @@ java_genrule {
         "open('$$WORK/classes4_orig.dex','wb').write(z.read('classes4.dex')); " +
         "open('$$WORK/classes5_orig.dex','wb').write(z.read('classes5.dex'))\"; " +
         "java -jar $(location tools/baksmali.jar) d $$WORK/classes4_orig.dex -o $$WORK/smali4; " +
-        "(cd $$WORK/smali4 && patch -p1 < $(location patches/oppo_gallery_classes4.patch)); " +
+        "patch -d $$WORK/smali4 -p1 < $(location patches/oppo_gallery_classes4.patch); " +
         "java -jar $(location tools/smali.jar) a --api 31 $$WORK/smali4 -o $$WORK/classes4.dex; " +
         "java -jar $(location tools/baksmali.jar) d $$WORK/classes5_orig.dex -o $$WORK/smali5; " +
-        "(cd $$WORK/smali5 && patch -p1 < $(location patches/oppo_gallery_classes5.patch)); " +
+        "patch -d $$WORK/smali5 -p1 < $(location patches/oppo_gallery_classes5.patch); " +
         "java -jar $(location tools/smali.jar) a --api 31 $$WORK/smali5 -o $$WORK/classes5.dex; " +
         "$(location d8) --min-api 31 --output $$WORK/dex10 $(location :oppo_gallery_compat{.jar}); " +
         "python3 -c \"" +
