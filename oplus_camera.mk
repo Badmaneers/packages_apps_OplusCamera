@@ -7,4 +7,5 @@ PRODUCT_SOONG_NAMESPACES += \
 
 PRODUCT_PACKAGES += \
     OplusCamera \
+    OppoGallery2 \
     privapp-permissions-com.oplus.camera.xml
