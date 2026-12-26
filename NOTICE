@@ -1,0 +1,40 @@
+NOTICE
+======
+
+This repository contains original build configuration, compatibility layers,
+helper classes, SELinux policy rules, and smali patches licensed under the
+Apache License, Version 2.0 (see LICENSE).
+
+The following third-party and proprietary components are NOT covered by the
+Apache License, Version 2.0 and remain subject to their respective licenses
+and copyright holders:
+
+1. Proprietary Application Binaries & Assets
+   - parts/OplusCamera_orig.apk.part00..02 (com.oplus.camera)
+   - parts/OppoGallery2_orig.apk.part00..02 (com.coloros.gallery3d)
+   - assets/videofilter_lut/* (camera filter lookup tables)
+
+   Copyright (C) Guangdong OPPO Mobile Telecommunications Corp., Ltd. /
+   Realme Mobile Telecommunications (Shenzhen) Co., Ltd.
+   All rights reserved by their respective owners.
+   Included solely for interoperability/compatibility on supported devices
+   (e.g., Realme RMX3430 / even). If you are a rights holder and have a
+   concern regarding the inclusion of these files, please open an issue or
+   contact the repository maintainer.
+
+2. smali / baksmali (tools/smali.jar, tools/baksmali.jar)
+   Copyright (c) 2010-2024 Ben Gruver (JesusFreke) / Google LLC
+   Licensed under the BSD 3-Clause License:
+   https://github.com/google/smali/blob/main/LICENSE
+
+3. Trademarks & Affiliation Disclaimer
+   OPPO, ColorOS, Realme, Realme UI, OnePlus, and Google Photos are trademarks
+   of their respective owners. This project is an independent community port
+   and is not affiliated with, endorsed by, or sponsored by any of those
+   entities.
+
+4. No Warranty
+   All files in this repository are provided "AS IS", without warranty of any
+   kind, express or implied, including but not limited to merchantability,
+   fitness for a particular purpose, and non-infringement. Use at your own
+   risk.
