@@ -797,7 +797,7 @@
  
      iget-object v0, p0, Lu1/b0;->c0:Lu1/w;
 --- a/u1/b.smali	2026-12-26 18:37:19.022205740 +0530
-+++ b/u1/b.smali	2026-12-26 17:51:47.550663484 +0530
++++ b/u1/b.smali	2026-12-26 18:46:47.162599778 +0530
 @@ -1417,7 +1417,7 @@
      goto :goto_2b
  
@@ -806,6 +806,46 @@
 +    const/4 v0, 0x3
  
      :goto_2b
+     return v0
+@@ -1792,39 +1792,6 @@
+     return v0
+ 
+     :cond_29
+-    sget-object v0, Lu1/b;->d:Ljava/util/ArrayList;
+-
+-    if-eqz v0, :cond_46
+-
+-    invoke-virtual {v0}, Ljava/util/ArrayList;->size()I
+-
+-    move-result v0
+-
+-    const/4 v1, 0x1
+-
+-    if-le v0, v1, :cond_46
+-
+-    sget-object v0, Lu1/b;->d:Ljava/util/ArrayList;
+-
+-    invoke-virtual {v0}, Ljava/util/ArrayList;->size()I
+-
+-    move-result v2
+-
+-    sub-int/2addr v2, v1
+-
+-    invoke-virtual {v0, v2}, Ljava/util/ArrayList;->get(I)Ljava/lang/Object;
+-
+-    move-result-object v0
+-
+-    check-cast v0, Ljava/lang/String;
+-
+-    invoke-static {v0}, Ljava/lang/Integer;->parseInt(Ljava/lang/String;)I
+-
+-    move-result v0
+-
+-    return v0
+-
+-    :cond_46
+     const/4 v0, 0x0
+ 
      return v0
 --- a/u1/e.smali	2026-12-26 18:37:19.018874514 +0530
 +++ b/u1/e.smali	2026-12-26 17:35:48.669409873 +0530
