@@ -50,13 +50,13 @@ java_genrule {
         "java -jar $(location tools/smali.jar) a --api 29 $$WORK/smali -o $$WORK/classes.dex; " +
         "$(location d8) --min-api 28 --output $$WORK/dex3 $(location :oplus_camera_compat{.jar}); " +
         "python3 -c \"" +
-        "import zipfile, os; " +
-        "luts = '$(locations assets/videofilter_lut/*)'.split(); " +
-        "with zipfile.ZipFile('$$WORK/orig.apk','r') as zin, zipfile.ZipFile('$$WORK/unsigned.apk','w') as zout: " +
+        "import zipfile, os\n" +
+        "luts = '$(locations assets/videofilter_lut/*)'.split()\n" +
+        "with zipfile.ZipFile('$$WORK/orig.apk','r') as zin, zipfile.ZipFile('$$WORK/unsigned.apk','w') as zout:\n" +
         "  [zout.writestr(i, zin.read(i.filename)) for i in zin.infolist() " +
-        "   if i.filename not in ('classes.dex','classes3.dex') and not i.filename.startswith('META-INF/') and not i.filename.startswith('assets/videofilter_lut/')]; " +
-        "  zout.writestr('classes.dex', open('$$WORK/classes.dex','rb').read(), zipfile.ZIP_DEFLATED); " +
-        "  zout.writestr('classes3.dex', open('$$WORK/dex3/classes.dex','rb').read(), zipfile.ZIP_DEFLATED); " +
+        "   if i.filename not in ('classes.dex','classes3.dex') and not i.filename.startswith('META-INF/') and not i.filename.startswith('assets/videofilter_lut/')]\n" +
+        "  zout.writestr('classes.dex', open('$$WORK/classes.dex','rb').read(), zipfile.ZIP_DEFLATED)\n" +
+        "  zout.writestr('classes3.dex', open('$$WORK/dex3/classes.dex','rb').read(), zipfile.ZIP_DEFLATED)\n" +
         "  [zout.writestr('assets/videofilter_lut/' + os.path.basename(p), open(p,'rb').read(), zipfile.ZIP_STORED) for p in luts]" +
         "\"; " +
         "$(location zipalign) -f 4 $$WORK/unsigned.apk $(out); " +
@@ -139,12 +139,12 @@ java_genrule {
         "java -jar $(location tools/smali.jar) a --api 31 $$WORK/smali5 -o $$WORK/classes5.dex; " +
         "$(location d8) --min-api 31 --output $$WORK/dex10 $(location :oppo_gallery_compat{.jar}); " +
         "python3 -c \"" +
-        "import zipfile; " +
-        "with zipfile.ZipFile('$$WORK/orig.apk','r') as zin, zipfile.ZipFile('$$WORK/unsigned.apk','w') as zout: " +
+        "import zipfile\n" +
+        "with zipfile.ZipFile('$$WORK/orig.apk','r') as zin, zipfile.ZipFile('$$WORK/unsigned.apk','w') as zout:\n" +
         "  [zout.writestr(i, zin.read(i.filename)) for i in zin.infolist() " +
-        "   if i.filename not in ('classes4.dex','classes5.dex','classes10.dex') and not i.filename.startswith('META-INF/')]; " +
-        "  zout.writestr('classes4.dex', open('$$WORK/classes4.dex','rb').read(), zipfile.ZIP_DEFLATED); " +
-        "  zout.writestr('classes5.dex', open('$$WORK/classes5.dex','rb').read(), zipfile.ZIP_DEFLATED); " +
+        "   if i.filename not in ('classes4.dex','classes5.dex','classes10.dex') and not i.filename.startswith('META-INF/')]\n" +
+        "  zout.writestr('classes4.dex', open('$$WORK/classes4.dex','rb').read(), zipfile.ZIP_DEFLATED)\n" +
+        "  zout.writestr('classes5.dex', open('$$WORK/classes5.dex','rb').read(), zipfile.ZIP_DEFLATED)\n" +
         "  zout.writestr('classes10.dex', open('$$WORK/dex10/classes.dex','rb').read(), zipfile.ZIP_DEFLATED)" +
         "\"; " +
         "$(location zipalign) -f 4 $$WORK/unsigned.apk $(out); " +
