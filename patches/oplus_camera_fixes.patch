@@ -1,5 +1,6 @@
---- a/a/e.smali	2026-12-26 18:37:17.669528455 +0530
-+++ b/a/e.smali	2026-12-26 16:52:22.109014632 +0530
+diff -ruN smali_orig/a/e.smali smali1/a/e.smali
+--- smali_orig/a/e.smali	2026-12-26 18:37:17.669528455 +0530
++++ smali1/a/e.smali	2026-12-26 16:52:22.109014632 +0530
 @@ -1481,7 +1481,7 @@
  
      move-result-object v0
@@ -18,8 +19,9 @@
  
      return-void
  
---- a/b3/f.smali	2026-12-26 18:37:18.118407184 +0530
-+++ b/b3/f.smali	2026-12-26 16:50:12.929044902 +0530
+diff -ruN smali_orig/b3/f.smali smali1/b3/f.smali
+--- smali_orig/b3/f.smali	2026-12-26 18:37:18.118407184 +0530
++++ smali1/b3/f.smali	2026-12-26 16:50:12.929044902 +0530
 @@ -6,7 +6,7 @@
  # static fields
  .field public static final a:Ljava/lang/Object;
@@ -137,8 +139,9 @@
      :try_end_1d
      .catch Ljava/lang/Exception; {:try_start_16 .. :try_end_1d} :catch_1e
  
---- a/com/coui/appcompat/dialog/panel/e.smali	2026-12-26 18:37:18.303373220 +0530
-+++ b/com/coui/appcompat/dialog/panel/e.smali	2026-12-26 16:55:30.344296868 +0530
+diff -ruN smali_orig/com/coui/appcompat/dialog/panel/e.smali smali1/com/coui/appcompat/dialog/panel/e.smali
+--- smali_orig/com/coui/appcompat/dialog/panel/e.smali	2026-12-26 18:37:18.303373220 +0530
++++ smali1/com/coui/appcompat/dialog/panel/e.smali	2026-12-26 16:55:30.344296868 +0530
 @@ -298,6 +298,15 @@
  
      const/4 v5, 0x0
@@ -155,8 +158,9 @@
      invoke-virtual {v2, v5}, Ljava/util/ArrayList;->get(I)Ljava/lang/Object;
  
      move-result-object v6
---- a/com/oplus/camera/bgs/BackgroundServiceManager.smali	2026-12-26 18:37:18.825733504 +0530
-+++ b/com/oplus/camera/bgs/BackgroundServiceManager.smali	2026-12-26 17:26:10.228040244 +0530
+diff -ruN smali_orig/com/oplus/camera/bgs/BackgroundServiceManager.smali smali1/com/oplus/camera/bgs/BackgroundServiceManager.smali
+--- smali_orig/com/oplus/camera/bgs/BackgroundServiceManager.smali	2026-12-26 18:37:18.825733504 +0530
++++ smali1/com/oplus/camera/bgs/BackgroundServiceManager.smali	2026-12-26 17:26:10.228040244 +0530
 @@ -656,14 +656,6 @@
  
      if-nez v4, :cond_13b
@@ -201,8 +205,9 @@
      const-string v1, "BGManager"
  
      new-instance v8, Ljava/lang/StringBuilder;
---- a/com/oplus/camera/CameraManager.smali	2026-12-26 18:37:18.869436163 +0530
-+++ b/com/oplus/camera/CameraManager.smali	2026-12-26 16:55:30.378297060 +0530
+diff -ruN smali_orig/com/oplus/camera/CameraManager.smali smali1/com/oplus/camera/CameraManager.smali
+--- smali_orig/com/oplus/camera/CameraManager.smali	2026-12-26 18:37:18.869436163 +0530
++++ smali1/com/oplus/camera/CameraManager.smali	2026-12-26 16:55:30.378297060 +0530
 @@ -4498,8 +4498,6 @@
      move v2, v4
  
@@ -240,8 +245,9 @@
  
      iget-object p1, p0, Lcom/oplus/camera/CameraManager;->V0:Landroid/app/Activity;
  
---- a/com/oplus/camera/Camera.smali	2026-12-26 18:37:18.822727883 +0530
-+++ b/com/oplus/camera/Camera.smali	2026-12-26 16:51:36.036109353 +0530
+diff -ruN smali_orig/com/oplus/camera/Camera.smali smali1/com/oplus/camera/Camera.smali
+--- smali_orig/com/oplus/camera/Camera.smali	2026-12-26 18:37:18.822727883 +0530
++++ smali1/com/oplus/camera/Camera.smali	2026-12-26 16:51:36.036109353 +0530
 @@ -3938,7 +3938,7 @@
  
      const-string v1, "oplus_is_camera_recording"
@@ -260,8 +266,9 @@
  
      :try_start_65
      invoke-virtual {p0}, Landroid/app/Activity;->getIntent()Landroid/content/Intent;
---- a/com/oplus/camera/config/CameraConfig.smali	2026-12-26 18:37:18.829799484 +0530
-+++ b/com/oplus/camera/config/CameraConfig.smali	2026-12-26 18:49:52.927924469 +0530
+diff -ruN smali_orig/com/oplus/camera/config/CameraConfig.smali smali1/com/oplus/camera/config/CameraConfig.smali
+--- smali_orig/com/oplus/camera/config/CameraConfig.smali	2026-12-26 18:37:18.829799484 +0530
++++ smali1/com/oplus/camera/config/CameraConfig.smali	2026-12-26 18:49:52.927924469 +0530
 @@ -231,6 +231,23 @@
      .end annotation
  
@@ -286,8 +293,9 @@
      sget-object v0, Lcom/oplus/camera/config/CameraConfig;->sConfigDataBase:Lcom/oplus/camera/config/ConfigDataBase;
  
      invoke-virtual {v0}, Lcom/oplus/camera/config/ConfigDataBase;->getProjectMap()Ljava/util/HashMap;
---- a/com/oplus/camera/professional/a.smali	2026-12-26 18:37:18.838853083 +0530
-+++ b/com/oplus/camera/professional/a.smali	2026-12-26 18:02:23.680984522 +0530
+diff -ruN smali_orig/com/oplus/camera/professional/a.smali smali1/com/oplus/camera/professional/a.smali
+--- smali_orig/com/oplus/camera/professional/a.smali	2026-12-26 18:37:18.838853083 +0530
++++ smali1/com/oplus/camera/professional/a.smali	2026-12-26 18:02:23.680984522 +0530
 @@ -537,7 +537,7 @@
      :goto_1a
      iget-object p0, p0, Lcom/oplus/camera/professional/a;->b:Ljava/lang/String;
@@ -389,8 +397,9 @@
      invoke-virtual {p1, p2}, Ljava/util/ArrayList;->get(I)Ljava/lang/Object;
  
      move-result-object p1
---- a/com/oplus/camera/util/Util.smali	2026-12-26 18:37:18.871356247 +0530
-+++ b/com/oplus/camera/util/Util.smali	2026-12-26 18:22:09.914279958 +0530
+diff -ruN smali_orig/com/oplus/camera/util/Util.smali smali1/com/oplus/camera/util/Util.smali
+--- smali_orig/com/oplus/camera/util/Util.smali	2026-12-26 18:37:18.871356247 +0530
++++ smali1/com/oplus/camera/util/Util.smali	2026-12-26 18:22:09.914279958 +0530
 @@ -3285,6 +3285,16 @@
      :try_end_8
      .catch Ljava/io/IOException; {:try_start_0 .. :try_end_8} :catch_22
@@ -408,8 +417,9 @@
      :try_start_8
      sget-object v0, Landroid/graphics/Bitmap$CompressFormat;->PNG:Landroid/graphics/Bitmap$CompressFormat;
  
---- a/e3/p.smali	2026-12-26 18:37:18.911003101 +0530
-+++ b/e3/p.smali	2026-12-26 18:12:16.191118280 +0530
+diff -ruN smali_orig/e3/p.smali smali1/e3/p.smali
+--- smali_orig/e3/p.smali	2026-12-26 18:37:18.911003101 +0530
++++ smali1/e3/p.smali	2026-12-26 18:12:16.191118280 +0530
 @@ -6977,7 +6977,7 @@
  .end method
  
@@ -443,8 +453,9 @@
  
      invoke-virtual {v3}, Lcom/google/gson/reflect/TypeToken;->getType()Ljava/lang/reflect/Type;
  
---- a/f/a.smali	2026-12-26 18:37:18.906173596 +0530
-+++ b/f/a.smali	2026-12-26 17:51:56.978727526 +0530
+diff -ruN smali_orig/f/a.smali smali1/f/a.smali
+--- smali_orig/f/a.smali	2026-12-26 18:37:18.906173596 +0530
++++ smali1/f/a.smali	2026-12-26 17:51:56.978727526 +0530
 @@ -548,9 +548,7 @@
      :cond_bf
      sget-object v1, Lcom/oplus/camera/config/ConfigDataBase;->KEY_SUPER_MACRO:Landroid/hardware/camera2/CameraCharacteristics$Key;
@@ -456,8 +467,9 @@
  
      if-eqz v1, :cond_db
  
---- a/f0/a.smali	2026-12-26 18:37:18.914924094 +0530
-+++ b/f0/a.smali	2026-12-26 18:11:06.135626787 +0530
+diff -ruN smali_orig/f0/a.smali smali1/f0/a.smali
+--- smali_orig/f0/a.smali	2026-12-26 18:37:18.914924094 +0530
++++ smali1/f0/a.smali	2026-12-26 18:11:06.135626787 +0530
 @@ -3467,9 +3467,21 @@
  
      move-result-object v11
@@ -517,8 +529,9 @@
  
      if-eqz v2, :cond_4c7
  
---- a/h2/c.smali	2026-12-26 18:37:18.921313442 +0530
-+++ b/h2/c.smali	2026-12-26 16:50:12.928389804 +0530
+diff -ruN smali_orig/h2/c.smali smali1/h2/c.smali
+--- smali_orig/h2/c.smali	2026-12-26 18:37:18.921313442 +0530
++++ smali1/h2/c.smali	2026-12-26 16:50:12.928389804 +0530
 @@ -93,12 +93,12 @@
      return-void
  
@@ -534,8 +547,9 @@
  
      new-instance p0, Ljava/lang/StringBuilder;
  
---- a/h2/e.smali	2026-12-26 18:37:18.932406145 +0530
-+++ b/h2/e.smali	2026-12-26 16:50:12.928874151 +0530
+diff -ruN smali_orig/h2/e.smali smali1/h2/e.smali
+--- smali_orig/h2/e.smali	2026-12-26 18:37:18.932406145 +0530
++++ smali1/h2/e.smali	2026-12-26 16:50:12.928874151 +0530
 @@ -735,7 +735,7 @@
  
      iget-object v1, p0, Lh2/e;->b:Ljava/lang/Object;
@@ -572,8 +586,9 @@
  
      move-result-wide v6
  
---- a/j2/a.smali	2026-12-26 18:37:18.934648326 +0530
-+++ b/j2/a.smali	2026-12-26 18:01:17.842537302 +0530
+diff -ruN smali_orig/j2/a.smali smali1/j2/a.smali
+--- smali_orig/j2/a.smali	2026-12-26 18:37:18.934648326 +0530
++++ smali1/j2/a.smali	2026-12-26 18:01:17.842537302 +0530
 @@ -2281,7 +2281,7 @@
  
      iget-object v6, v15, Lj2/y;->e:Ljava/util/ArrayList;
@@ -633,8 +648,9 @@
  
      :cond_3c8
      invoke-virtual {v5}, Ljava/util/ArrayList;->clear()V
---- a/j2/v.smali	2026-12-26 18:37:18.941340069 +0530
-+++ b/j2/v.smali	2026-12-26 19:20:57.343096214 +0530
+diff -ruN smali_orig/j2/v.smali smali1/j2/v.smali
+--- smali_orig/j2/v.smali	2026-12-26 18:37:18.941340069 +0530
++++ smali1/j2/v.smali	2026-12-26 19:20:57.343096214 +0530
 @@ -7686,6 +7686,10 @@
  
      move-result-object v3
@@ -646,8 +662,9 @@
      iget-object v0, v8, Lj2/v;->K0:Landroid/media/Image;
  
      invoke-virtual {v0}, Landroid/media/Image;->getFormat()I
---- a/k3/l0.smali	2026-12-26 18:37:18.948115516 +0530
-+++ b/k3/l0.smali	2026-12-26 18:35:06.784653539 +0530
+diff -ruN smali_orig/k3/l0.smali smali1/k3/l0.smali
+--- smali_orig/k3/l0.smali	2026-12-26 18:37:18.948115516 +0530
++++ smali1/k3/l0.smali	2026-12-26 18:35:06.784653539 +0530
 @@ -2187,13 +2187,11 @@
  
      if-ne p1, v0, :cond_a1
@@ -680,8 +697,9 @@
      const-string v1, "pref_about_setting_privacy_policy"
  
      invoke-virtual {p0, v1}, Lcom/coui/appcompat/preference/m;->g(Ljava/lang/CharSequence;)Landroidx/preference/Preference;
---- a/p2/d.smali	2026-12-26 18:37:18.975688014 +0530
-+++ b/p2/d.smali	2026-12-26 17:48:56.339500499 +0530
+diff -ruN smali_orig/p2/d.smali smali1/p2/d.smali
+--- smali_orig/p2/d.smali	2026-12-26 18:37:18.975688014 +0530
++++ smali1/p2/d.smali	2026-12-26 17:48:56.339500499 +0530
 @@ -1851,17 +1851,13 @@
  
      invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
@@ -702,8 +720,9 @@
  
      new-instance v9, Ljava/lang/StringBuilder;
  
---- a/s1/b.smali	2026-12-26 18:37:19.000192443 +0530
-+++ b/s1/b.smali	2026-12-26 17:26:10.184040030 +0530
+diff -ruN smali_orig/s1/b.smali smali1/s1/b.smali
+--- smali_orig/s1/b.smali	2026-12-26 18:37:19.000192443 +0530
++++ smali1/s1/b.smali	2026-12-26 17:26:10.184040030 +0530
 @@ -95,21 +95,6 @@
      monitor-enter v1
  
@@ -726,8 +745,9 @@
      iget-object v2, v0, Lcom/oplus/camera/bgs/BackgroundServiceManager;->e:Ljava/util/ArrayList;
  
      invoke-virtual {v2, p1}, Ljava/util/ArrayList;->add(Ljava/lang/Object;)Z
---- a/s3/b.smali	2026-12-26 18:37:19.024693189 +0530
-+++ b/s3/b.smali	2026-12-26 16:51:36.023232525 +0530
+diff -ruN smali_orig/s3/b.smali smali1/s3/b.smali
+--- smali_orig/s3/b.smali	2026-12-26 18:37:19.024693189 +0530
++++ smali1/s3/b.smali	2026-12-26 16:51:36.023232525 +0530
 @@ -11114,7 +11114,7 @@
  
      move-result-object p0
@@ -737,8 +757,9 @@
  
      goto/16 :goto_ac
  
---- a/t1/g0.smali	2026-12-26 18:37:19.009310587 +0530
-+++ b/t1/g0.smali	2026-12-26 18:27:45.998604640 +0530
+diff -ruN smali_orig/t1/g0.smali smali1/t1/g0.smali
+--- smali_orig/t1/g0.smali	2026-12-26 18:37:19.009310587 +0530
++++ smali1/t1/g0.smali	2026-12-26 18:27:45.998604640 +0530
 @@ -2731,7 +2731,7 @@
  
      iget-object v1, p0, Lt1/i;->L:Lcom/oplus/camera/ui/CameraUIInterface;
@@ -748,8 +769,30 @@
  
      goto :goto_32
  
---- a/t1/x0.smali	2026-12-26 18:37:19.025937653 +0530
-+++ b/t1/x0.smali	2026-12-26 16:51:36.028494978 +0530
+diff -ruN smali_orig/t1/i.smali smali1/t1/i.smali
+--- smali_orig/t1/i.smali	2026-12-26 18:37:19.018606755 +0530
++++ smali1/t1/i.smali	2026-12-26 19:37:07.171145900 +0530
+@@ -14161,6 +14161,17 @@
+ 
+     move-object/from16 v11, p0
+ 
++    move-object/from16 v0, p4
++
++    invoke-static {v11, v0}, Lcom/oplus/osense/DngWriterCompat;->shouldSkipBrokenRawJpeg(Ljava/lang/Object;Ljava/lang/String;)Z
++
++    move-result v0
++
++    if-eqz v0, :cond_skip_raw_jpg
++
++    return-void
++
++    :cond_skip_raw_jpg
+     move/from16 v12, p5
+ 
+     move/from16 v13, p6
+diff -ruN smali_orig/t1/x0.smali smali1/t1/x0.smali
+--- smali_orig/t1/x0.smali	2026-12-26 18:37:19.025937653 +0530
++++ smali1/t1/x0.smali	2026-12-26 16:51:36.028494978 +0530
 @@ -7486,7 +7486,7 @@
  
      const-string v4, "oplus_is_camera_recording"
@@ -759,8 +802,9 @@
  
      iget-object v0, v1, Lt1/x0;->B0:Lt1/t0;
  
---- a/u1/b0.smali	2026-12-26 18:37:19.032075769 +0530
-+++ b/u1/b0.smali	2026-12-26 18:06:29.919688918 +0530
+diff -ruN smali_orig/u1/b0.smali smali1/u1/b0.smali
+--- smali_orig/u1/b0.smali	2026-12-26 18:37:19.032075769 +0530
++++ smali1/u1/b0.smali	2026-12-26 18:06:29.919688918 +0530
 @@ -467,6 +467,7 @@
      invoke-virtual {p0}, Lu1/b0;->A()V
      :try_end_4b
@@ -835,8 +879,9 @@
      iget-object p1, p0, Lu1/b0;->f:Landroid/hardware/camera2/CaptureRequest$Builder;
  
      iget-object v0, p0, Lu1/b0;->c0:Lu1/w;
---- a/u1/b.smali	2026-12-26 18:37:19.022205740 +0530
-+++ b/u1/b.smali	2026-12-26 18:46:47.162599778 +0530
+diff -ruN smali_orig/u1/b.smali smali1/u1/b.smali
+--- smali_orig/u1/b.smali	2026-12-26 18:37:19.022205740 +0530
++++ smali1/u1/b.smali	2026-12-26 18:46:47.162599778 +0530
 @@ -1417,7 +1417,7 @@
      goto :goto_2b
  
@@ -886,8 +931,9 @@
      const/4 v0, 0x0
  
      return v0
---- a/u1/e.smali	2026-12-26 18:37:19.018874514 +0530
-+++ b/u1/e.smali	2026-12-26 17:35:48.669409873 +0530
+diff -ruN smali_orig/u1/e.smali smali1/u1/e.smali
+--- smali_orig/u1/e.smali	2026-12-26 18:37:19.018874514 +0530
++++ smali1/u1/e.smali	2026-12-26 17:35:48.669409873 +0530
 @@ -73,274 +73,78 @@
  .end method
  

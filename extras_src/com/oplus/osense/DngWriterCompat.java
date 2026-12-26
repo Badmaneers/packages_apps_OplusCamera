@@ -18,7 +18,31 @@ public final class DngWriterCompat {
     private static final int REAL_BYTES = REAL_W * REAL_H * 2; // 6,266,880
     private static final int FULL_BYTES = FULL_W * FULL_H * 2; // 100,270,080
 
+    private static volatile long lastFixedDngMs = 0L;
+
     private DngWriterCompat() {}
+
+    /**
+     * Returns true for the broken paired JPEG emitted by the MT6769 HAL right
+     * after a PRO RAW/DNG capture so we skip writing null.jpg and keep only the DNG.
+     */
+    public static boolean shouldSkipBrokenRawJpeg(Object mode, String format) {
+        if (mode == null || format == null) {
+            return false;
+        }
+        if (!"jpeg".equalsIgnoreCase(format) && !"jpg".equalsIgnoreCase(format)) {
+            return false;
+        }
+        if (!"j2.v".equals(mode.getClass().getName())) {
+            return false;
+        }
+        long ts = lastFixedDngMs;
+        if (ts > 0L && (System.currentTimeMillis() - ts) < 5000L) {
+            lastFixedDngMs = 0L;
+            return true;
+        }
+        return false;
+    }
 
     public static byte[] fixDng(byte[] dng) {
         if (dng == null || dng.length < FULL_BYTES) {
@@ -157,6 +181,7 @@ public final class DngWriterCompat {
             int newLen = strip0Off + REAL_BYTES;
             byte[] out = new byte[newLen];
             System.arraycopy(dng, 0, out, 0, newLen);
+            lastFixedDngMs = System.currentTimeMillis();
             return out;
         } catch (Throwable t) {
             return dng;
