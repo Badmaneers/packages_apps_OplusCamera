@@ -42,6 +42,8 @@ public final class DngWriterCompat {
             int imgW = -1, imgH = -1;
             int stripOffsetsEntryOff = -1, stripCountsEntryOff = -1;
             int imgWEntryOff = -1, imgHEntryOff = -1, rowsPerStripEntryOff = -1;
+            int defaultCropOriginOff = -1, defaultCropSizeOff = -1, activeAreaOff = -1;
+            int opcodeList2Off = -1, opcodeList2Len = 0;
             int strip0Off = -1;
 
             for (int i = 0; i < entryCount; i++) {
@@ -67,6 +69,15 @@ public final class DngWriterCompat {
                     rowsPerStripEntryOff = off;
                 } else if (tag == 279) { // StripByteCounts
                     stripCountsEntryOff = off;
+                } else if (tag == 50719 && count == 2) { // DefaultCropOrigin
+                    defaultCropOriginOff = val;
+                } else if (tag == 50720 && count == 2) { // DefaultCropSize
+                    defaultCropSizeOff = val;
+                } else if (tag == 50829 && count == 4) { // ActiveArea (top, left, bottom, right)
+                    activeAreaOff = val;
+                } else if (tag == 51009 && count > 4) { // OpcodeList2 (big-endian per DNG spec)
+                    opcodeList2Off = val;
+                    opcodeList2Len = count;
                 }
                 // Unused variable suppression
                 if (type == -1) {
@@ -104,6 +115,44 @@ public final class DngWriterCompat {
             bb.putShort(stripCountsEntryOff + 2, (short) 4); // LONG
             bb.putInt(stripCountsEntryOff + 4, 1);
             bb.putInt(stripCountsEntryOff + 8, REAL_BYTES);
+
+            // Patch DNG crop/active area tags that otherwise stay at 8160x6144
+            if (defaultCropOriginOff > 0 && defaultCropOriginOff + 8 <= dng.length) {
+                bb.putInt(defaultCropOriginOff, 0);
+                bb.putInt(defaultCropOriginOff + 4, 0);
+            }
+            if (defaultCropSizeOff > 0 && defaultCropSizeOff + 8 <= dng.length) {
+                bb.putInt(defaultCropSizeOff, REAL_W);
+                bb.putInt(defaultCropSizeOff + 4, REAL_H);
+            }
+            if (activeAreaOff > 0 && activeAreaOff + 16 <= dng.length) {
+                // ActiveArea order: top, left, bottom, right
+                bb.putInt(activeAreaOff, 0);
+                bb.putInt(activeAreaOff + 4, 0);
+                bb.putInt(activeAreaOff + 8, REAL_H);
+                bb.putInt(activeAreaOff + 12, REAL_W);
+            }
+
+            // Patch OpcodeList2 GainMap rects (always big-endian per DNG spec)
+            if (opcodeList2Off > 0 && opcodeList2Off + opcodeList2Len <= dng.length) {
+                ByteBuffer op = ByteBuffer.wrap(dng, opcodeList2Off, opcodeList2Len).slice().order(ByteOrder.BIG_ENDIAN);
+                int opCount = op.getInt(0);
+                int pos = 4;
+                for (int i = 0; i < opCount && pos + 16 <= opcodeList2Len; i++) {
+                    int opId = op.getInt(pos);
+                    int opSize = op.getInt(pos + 12);
+                    if (opId == 9 && opSize >= 16 && pos + 32 <= opcodeList2Len) {
+                        // GainMap: top, left, bottom, right at +16..+31
+                        int bottom = op.getInt(pos + 24);
+                        int right = op.getInt(pos + 28);
+                        if (bottom == FULL_H && right == FULL_W) {
+                            op.putInt(pos + 24, REAL_H);
+                            op.putInt(pos + 28, REAL_W);
+                        }
+                    }
+                    pos += 16 + opSize;
+                }
+            }
 
             int newLen = strip0Off + REAL_BYTES;
             byte[] out = new byte[newLen];
