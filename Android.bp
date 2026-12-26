@@ -1,0 +1,48 @@
+//
+// SPDX-License-Identifier: Apache-2.0
+//
+
+soong_namespace {
+}
+
+genrule {
+    name: "OplusCamera_prebuilt_apk",
+    srcs: [
+        "parts/OplusCamera_orig.apk.part00",
+        "parts/OplusCamera_orig.apk.part01",
+        "parts/OplusCamera_orig.apk.part02",
+        "OplusCamera_orig.apk.sha256",
+        "patches/oplus_camera_fixes.patch",
+        "tools/build_patched.sh",
+    ],
+    out: ["OplusCamera.apk"],
+    cmd: "bash $(location tools/build_patched.sh) $(out)",
+}
+
+android_app_import {
+    name: "OplusCamera",
+    apk: ":OplusCamera_prebuilt_apk",
+    presigned: true,
+    privileged: true,
+    system_ext_specific: true,
+    preprocessed: true,
+    dex_preopt: {
+        enabled: false,
+    },
+    overrides: [
+        "Aperture",
+        "Camera2",
+        "Snap",
+    ],
+    required: [
+        "privapp-permissions-com.oplus.camera.xml",
+    ],
+}
+
+prebuilt_etc {
+    name: "privapp-permissions-com.oplus.camera.xml",
+    system_ext_specific: true,
+    sub_dir: "permissions",
+    src: "privapp-permissions-com.oplus.camera.xml",
+    filename_from_src: true,
+}
