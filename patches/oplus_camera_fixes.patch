@@ -1,0 +1,1123 @@
+--- a/a/e.smali	2026-12-26 18:37:17.669528455 +0530
++++ b/a/e.smali	2026-12-26 16:52:22.109014632 +0530
+@@ -1481,7 +1481,7 @@
+ 
+     move-result-object v0
+ 
+-    invoke-static {v0, v1, p0}, Landroid/provider/Settings$System;->putString(Landroid/content/ContentResolver;Ljava/lang/String;Ljava/lang/String;)Z
++    invoke-static {v0, v1, p0}, Lcom/oplus/osense/SettingsCompat;->putString(Landroid/content/ContentResolver;Ljava/lang/String;Ljava/lang/String;)Z
+ 
+     goto :goto_170
+ 
+@@ -1974,7 +1974,7 @@
+ 
+     check-cast p0, Ljava/util/Map;
+ 
+-    invoke-static {v0, p0}, Landroid/os/OplusManager;->onStamp(Ljava/lang/String;Ljava/util/Map;)V
++    # stubbed OplusManager.onStamp
+ 
+     return-void
+ 
+--- a/b3/f.smali	2026-12-26 18:37:18.118407184 +0530
++++ b/b3/f.smali	2026-12-26 16:50:12.929044902 +0530
+@@ -6,7 +6,7 @@
+ # static fields
+ .field public static final a:Ljava/lang/Object;
+ 
+-.field public static final b:Lcom/oplus/osense/OsenseResClient;
++.field public static final b:Lcom/oplus/osense/OsenseResClientCompat;
+ 
+ .field public static final c:Z
+ 
+@@ -39,11 +39,11 @@
+ 
+     const-class v0, Lb3/f;
+ 
+-    invoke-static {v0}, Lcom/oplus/osense/OsenseResClient;->get(Ljava/lang/Class;)Lcom/oplus/osense/OsenseResClient;
++    invoke-static {v0}, Lcom/oplus/osense/OsenseResClientCompat;->get(Ljava/lang/Class;)Lcom/oplus/osense/OsenseResClientCompat;
+ 
+     move-result-object v0
+ 
+-    sput-object v0, Lb3/f;->b:Lcom/oplus/osense/OsenseResClient;
++    sput-object v0, Lb3/f;->b:Lcom/oplus/osense/OsenseResClientCompat;
+ 
+     const/4 v1, 0x0
+ 
+@@ -107,7 +107,7 @@
+ 
+     sget-boolean v0, Lb3/f;->c:Z
+ 
+-    sget-object v1, Lb3/f;->b:Lcom/oplus/osense/OsenseResClient;
++    sget-object v1, Lb3/f;->b:Lcom/oplus/osense/OsenseResClientCompat;
+ 
+     if-eqz v0, :cond_a
+ 
+@@ -135,7 +135,7 @@
+     :try_start_16
+     sget-object v0, Lb3/f;->e:Landroid/os/Bundle;
+ 
+-    invoke-virtual {v1, p0, v0}, Lcom/oplus/osense/OsenseResClient;->removeKeyThread(ILandroid/os/Bundle;)V
++    invoke-virtual {v1, p0, v0}, Lcom/oplus/osense/OsenseResClientCompat;->removeKeyThread(ILandroid/os/Bundle;)V
+     :try_end_1b
+     .catch Ljava/lang/Exception; {:try_start_16 .. :try_end_1b} :catch_1c
+ 
+@@ -199,7 +199,7 @@
+ 
+     if-eqz v1, :cond_e
+ 
+-    sget-object v1, Lb3/f;->b:Lcom/oplus/osense/OsenseResClient;
++    sget-object v1, Lb3/f;->b:Lcom/oplus/osense/OsenseResClientCompat;
+ 
+     if-eqz v1, :cond_e
+ 
+@@ -234,15 +234,15 @@
+     .catchall {:try_start_15 .. :try_end_21} :catchall_50
+ 
+     :try_start_21
+-    sget-object v4, Lb3/f;->b:Lcom/oplus/osense/OsenseResClient;
++    sget-object v4, Lb3/f;->b:Lcom/oplus/osense/OsenseResClientCompat;
+ 
+     const/16 v5, 0x1771
+ 
+-    invoke-virtual {v4, v5}, Lcom/oplus/osense/OsenseResClient;->releaseSysResource(I)V
++    invoke-virtual {v4, v5}, Lcom/oplus/osense/OsenseResClientCompat;->releaseSysResource(I)V
+ 
+     const/16 v5, 0x1772
+ 
+-    invoke-virtual {v4, v5}, Lcom/oplus/osense/OsenseResClient;->releaseSysResource(I)V
++    invoke-virtual {v4, v5}, Lcom/oplus/osense/OsenseResClientCompat;->releaseSysResource(I)V
+ 
+     sput-boolean v3, Lb3/f;->d:Z
+     :try_end_2f
+@@ -306,7 +306,7 @@
+ 
+     if-eqz v1, :cond_d
+ 
+-    sget-object v1, Lb3/f;->b:Lcom/oplus/osense/OsenseResClient;
++    sget-object v1, Lb3/f;->b:Lcom/oplus/osense/OsenseResClientCompat;
+ 
+     if-eqz v1, :cond_d
+ 
+@@ -346,17 +346,17 @@
+     .catchall {:try_start_14 .. :try_end_23} :catchall_55
+ 
+     :try_start_23
+-    sget-object p0, Lb3/f;->b:Lcom/oplus/osense/OsenseResClient;
++    sget-object p0, Lb3/f;->b:Lcom/oplus/osense/OsenseResClientCompat;
+ 
+     sget-object v3, Lb3/f;->e:Landroid/os/Bundle;
+ 
+     const/16 v4, 0x1771
+ 
+-    invoke-virtual {p0, v4, v3}, Lcom/oplus/osense/OsenseResClient;->requestSysResource(ILandroid/os/Bundle;)V
++    invoke-virtual {p0, v4, v3}, Lcom/oplus/osense/OsenseResClientCompat;->requestSysResource(ILandroid/os/Bundle;)V
+ 
+     const/16 v4, 0x1772
+ 
+-    invoke-virtual {p0, v4, v3}, Lcom/oplus/osense/OsenseResClient;->requestSysResource(ILandroid/os/Bundle;)V
++    invoke-virtual {p0, v4, v3}, Lcom/oplus/osense/OsenseResClientCompat;->requestSysResource(ILandroid/os/Bundle;)V
+ 
+     sput-boolean v2, Lb3/f;->d:Z
+     :try_end_33
+@@ -416,7 +416,7 @@
+ 
+     sget-boolean v0, Lb3/f;->c:Z
+ 
+-    sget-object v1, Lb3/f;->b:Lcom/oplus/osense/OsenseResClient;
++    sget-object v1, Lb3/f;->b:Lcom/oplus/osense/OsenseResClientCompat;
+ 
+     if-eqz v0, :cond_a
+ 
+@@ -446,7 +446,7 @@
+ 
+     const/16 v2, 0x1771
+ 
+-    invoke-virtual {v1, p1, p0, v2, v0}, Lcom/oplus/osense/OsenseResClient;->reportKeyThread(Ljava/lang/String;IILandroid/os/Bundle;)V
++    invoke-virtual {v1, p1, p0, v2, v0}, Lcom/oplus/osense/OsenseResClientCompat;->reportKeyThread(Ljava/lang/String;IILandroid/os/Bundle;)V
+     :try_end_1d
+     .catch Ljava/lang/Exception; {:try_start_16 .. :try_end_1d} :catch_1e
+ 
+--- a/com/coui/appcompat/dialog/panel/e.smali	2026-12-26 18:37:18.303373220 +0530
++++ b/com/coui/appcompat/dialog/panel/e.smali	2026-12-26 16:55:30.344296868 +0530
+@@ -298,6 +298,15 @@
+ 
+     const/4 v5, 0x0
+ 
++    invoke-virtual {v2}, Ljava/util/ArrayList;->isEmpty()Z
++
++    move-result v6
++
++    if-eqz v6, :cond_not_empty
++
++    return-void
++
++    :cond_not_empty
+     invoke-virtual {v2, v5}, Ljava/util/ArrayList;->get(I)Ljava/lang/Object;
+ 
+     move-result-object v6
+--- a/com/oplus/camera/bgs/BackgroundServiceManager.smali	2026-12-26 18:37:18.825733504 +0530
++++ b/com/oplus/camera/bgs/BackgroundServiceManager.smali	2026-12-26 17:26:10.228040244 +0530
+@@ -656,14 +656,6 @@
+ 
+     if-nez v4, :cond_13b
+ 
+-    iget-object v4, p0, Lcom/oplus/camera/bgs/BackgroundServiceManager;->d:Ljava/util/ArrayList;
+-
+-    invoke-virtual {v4}, Ljava/util/ArrayList;->isEmpty()Z
+-
+-    move-result v4
+-
+-    if-nez v4, :cond_13b
+-
+     iget-object v4, p0, Lcom/oplus/camera/bgs/BackgroundServiceManager;->e:Ljava/util/ArrayList;
+ 
+     const/4 v5, 0x0
+@@ -776,6 +768,19 @@
+     :cond_8b
+     iget-object v1, p0, Lcom/oplus/camera/bgs/BackgroundServiceManager;->d:Ljava/util/ArrayList;
+ 
++    invoke-virtual {v1}, Ljava/util/ArrayList;->isEmpty()Z
++
++    move-result v6
++
++    if-eqz v6, :cond_pop_d
++
++    invoke-virtual {v4}, Landroid/media/Image;->getTimestamp()J
++
++    move-result-wide v6
++
++    goto :goto_got_ts
++
++    :cond_pop_d
+     invoke-virtual {v1, v5}, Ljava/util/ArrayList;->remove(I)Ljava/lang/Object;
+ 
+     move-result-object v1
+@@ -786,6 +791,8 @@
+ 
+     move-result-wide v6
+ 
++    :goto_got_ts
++
+     const-string v1, "BGManager"
+ 
+     new-instance v8, Ljava/lang/StringBuilder;
+--- a/com/oplus/camera/CameraManager.smali	2026-12-26 18:37:18.869436163 +0530
++++ b/com/oplus/camera/CameraManager.smali	2026-12-26 16:55:30.378297060 +0530
+@@ -4498,8 +4498,6 @@
+     move v2, v4
+ 
+     :goto_2f
+-    if-eqz v2, :cond_76
+-
+     :try_start_31
+     invoke-static {v0}, Lq1/m;->f(Ljava/lang/String;)V
+ 
+@@ -4507,7 +4505,7 @@
+ 
+     new-instance v2, Landroid/content/Intent;
+ 
+-    const-string v6, "com.android.camera.action.REVIEW"
++    const-string v6, "android.intent.action.VIEW"
+ 
+     invoke-direct {v2, v6}, Landroid/content/Intent;-><init>(Ljava/lang/String;)V
+ 
+@@ -4517,17 +4515,7 @@
+ 
+     invoke-virtual {v2, v6, p1}, Landroid/content/Intent;->setDataAndType(Landroid/net/Uri;Ljava/lang/String;)Landroid/content/Intent;
+ 
+-    const-string p1, "media-from"
+-
+-    const-string v6, "from_camera"
+-
+-    invoke-virtual {v2, p1, v6}, Landroid/content/Intent;->putExtra(Ljava/lang/String;Ljava/lang/String;)Landroid/content/Intent;
+-
+-    const-string p1, "close_camera_enter_anim"
+-
+-    invoke-virtual {v2, p1, v5}, Landroid/content/Intent;->putExtra(Ljava/lang/String;Z)Landroid/content/Intent;
+-
+-    invoke-virtual {v2, v1}, Landroid/content/Intent;->setPackage(Ljava/lang/String;)Landroid/content/Intent;
++    invoke-virtual {v2, v5}, Landroid/content/Intent;->addFlags(I)Landroid/content/Intent;
+ 
+     iget-object p1, p0, Lcom/oplus/camera/CameraManager;->V0:Landroid/app/Activity;
+ 
+--- a/com/oplus/camera/Camera.smali	2026-12-26 18:37:18.822727883 +0530
++++ b/com/oplus/camera/Camera.smali	2026-12-26 16:51:36.036109353 +0530
+@@ -3938,7 +3938,7 @@
+ 
+     const-string v1, "oplus_is_camera_recording"
+ 
+-    invoke-static {v0, v1, v3}, Landroid/provider/Settings$System;->putInt(Landroid/content/ContentResolver;Ljava/lang/String;I)Z
++    invoke-static {v0, v1, v3}, Lcom/oplus/osense/SettingsCompat;->putInt(Landroid/content/ContentResolver;Ljava/lang/String;I)Z
+ 
+     const-class v0, Lcom/oplus/camera/util/Util;
+ 
+@@ -4295,7 +4295,7 @@
+ 
+     const-string v4, "oplus_is_camera_recording"
+ 
+-    invoke-static {v3, v4, v5}, Landroid/provider/Settings$System;->putInt(Landroid/content/ContentResolver;Ljava/lang/String;I)Z
++    invoke-static {v3, v4, v5}, Lcom/oplus/osense/SettingsCompat;->putInt(Landroid/content/ContentResolver;Ljava/lang/String;I)Z
+ 
+     :try_start_65
+     invoke-virtual {p0}, Landroid/app/Activity;->getIntent()Landroid/content/Intent;
+--- a/com/oplus/camera/professional/a.smali	2026-12-26 18:37:18.838853083 +0530
++++ b/com/oplus/camera/professional/a.smali	2026-12-26 18:02:23.680984522 +0530
+@@ -537,7 +537,7 @@
+     :goto_1a
+     iget-object p0, p0, Lcom/oplus/camera/professional/a;->b:Ljava/lang/String;
+ 
+-    if-eqz v1, :cond_81
++    if-eqz v1, :cond_default_wb_a
+ 
+     array-length v2, v1
+ 
+@@ -545,7 +545,24 @@
+ 
+     if-ge v2, v3, :cond_23
+ 
+-    goto :goto_81
++    :cond_default_wb_a
++    const/4 v2, 0x2
++
++    new-array v1, v2, [I
++
++    const/4 v2, 0x0
++
++    const/16 v3, 0x7d0
++
++    aput v3, v1, v2
++
++    const/4 v2, 0x1
++
++    const/16 v3, 0x1f40
++
++    aput v3, v1, v2
++
++    goto :cond_23
+ 
+     :cond_23
+     new-instance v2, Ljava/lang/StringBuilder;
+@@ -582,21 +599,9 @@
+ 
+     if-gtz v1, :cond_57
+ 
+-    new-instance p1, Ljava/lang/StringBuilder;
+-
+-    const-string v0, "generateWhiteBalanceValues, return, valueNum: "
+-
+-    invoke-direct {p1, v0}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
+-
+-    invoke-virtual {p1, v1}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+-
+-    invoke-virtual {p1}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+-
+-    move-result-object p1
++    const/16 v2, 0x7d0
+ 
+-    invoke-static {p0, p1}, Lq1/m;->c(Ljava/lang/String;Ljava/lang/String;)V
+-
+-    return-void
++    const/16 v1, 0x3c
+ 
+     :cond_57
+     invoke-virtual {v0}, Ljava/util/ArrayList;->clear()V
+@@ -2288,12 +2293,26 @@
+ 
+     move-result-object v2
+ 
++    if-ltz v0, :cond_empty
++
++    invoke-virtual {v2}, Ljava/util/ArrayList;->size()I
++
++    move-result v3
++
++    if-ge v0, v3, :cond_empty
++
+     invoke-virtual {v2, v0}, Ljava/util/ArrayList;->get(I)Ljava/lang/Object;
+ 
+     move-result-object v2
+ 
+     check-cast v2, Ljava/lang/String;
+ 
++    goto :goto_got
++
++    :cond_empty
++    const/4 v2, 0x0
++
++    :goto_got
+     invoke-virtual {p0, p1, v0, v2}, Lcom/oplus/camera/professional/a;->v(IILjava/lang/String;)V
+ 
+     :goto_7a
+@@ -2500,6 +2519,14 @@
+ 
+     move-result-object p1
+ 
++    if-ltz p2, :cond_3e
++
++    invoke-virtual {p1}, Ljava/util/ArrayList;->size()I
++
++    move-result v1
++
++    if-ge p2, v1, :cond_3e
++
+     invoke-virtual {p1, p2}, Ljava/util/ArrayList;->get(I)Ljava/lang/Object;
+ 
+     move-result-object p1
+--- a/com/oplus/camera/util/Util.smali	2026-12-26 18:37:18.871356247 +0530
++++ b/com/oplus/camera/util/Util.smali	2026-12-26 18:22:09.914279958 +0530
+@@ -3285,6 +3285,16 @@
+     :try_end_8
+     .catch Ljava/io/IOException; {:try_start_0 .. :try_end_8} :catch_22
+ 
++    if-nez p1, :cond_open_ok
++
++    return-void
++
++    :cond_open_ok
++    if-nez p0, :cond_bmp_ok
++
++    return-void
++
++    :cond_bmp_ok
+     :try_start_8
+     sget-object v0, Landroid/graphics/Bitmap$CompressFormat;->PNG:Landroid/graphics/Bitmap$CompressFormat;
+ 
+--- a/e3/p.smali	2026-12-26 18:37:18.911003101 +0530
++++ b/e3/p.smali	2026-12-26 18:12:16.191118280 +0530
+@@ -6977,7 +6977,7 @@
+ .end method
+ 
+ .method public static f0(Ljava/lang/String;)Ljava/util/List;
+-    .registers 5
++    .registers 8
+ 
+     invoke-static {p0}, Landroid/text/TextUtils;->isEmpty(Ljava/lang/CharSequence;)Z
+ 
+@@ -7009,9 +7009,21 @@
+ 
+     move-result-object v0
+ 
+-    new-instance v3, Ls2/a;
++    const-class v3, Ljava/util/List;
+ 
+-    invoke-direct {v3}, Ls2/a;-><init>()V
++    const/4 v4, 0x1
++
++    new-array v4, v4, [Ljava/lang/reflect/Type;
++
++    const/4 v5, 0x0
++
++    const-class v6, Lcom/oplus/camera/sticker/data/MultiStickerExtendedInfo;
++
++    aput-object v6, v4, v5
++
++    invoke-static {v3, v4}, Lcom/google/gson/reflect/TypeToken;->getParameterized(Ljava/lang/reflect/Type;[Ljava/lang/reflect/Type;)Lcom/google/gson/reflect/TypeToken;
++
++    move-result-object v3
+ 
+     invoke-virtual {v3}, Lcom/google/gson/reflect/TypeToken;->getType()Ljava/lang/reflect/Type;
+ 
+--- a/f/a.smali	2026-12-26 18:37:18.906173596 +0530
++++ b/f/a.smali	2026-12-26 17:51:56.978727526 +0530
+@@ -548,9 +548,7 @@
+     :cond_bf
+     sget-object v1, Lcom/oplus/camera/config/ConfigDataBase;->KEY_SUPER_MACRO:Landroid/hardware/camera2/CameraCharacteristics$Key;
+ 
+-    invoke-static {v1}, Lcom/oplus/camera/config/CameraConfig;->getConfigBooleanValue(Landroid/hardware/camera2/CameraCharacteristics$Key;)Z
+-
+-    move-result v1
++    const/4 v1, 0x1
+ 
+     if-eqz v1, :cond_db
+ 
+--- a/f0/a.smali	2026-12-26 18:37:18.914924094 +0530
++++ b/f0/a.smali	2026-12-26 18:11:06.135626787 +0530
+@@ -3467,9 +3467,21 @@
+ 
+     move-result-object v11
+ 
+-    new-instance v12, Ls2/a;
++    const-class v12, Ljava/util/List;
+ 
+-    invoke-direct {v12}, Ls2/a;-><init>()V
++    const/4 v13, 0x1
++
++    new-array v13, v13, [Ljava/lang/reflect/Type;
++
++    const/4 v14, 0x0
++
++    const-class v15, Lcom/oplus/camera/sticker/data/BuildInStickerCategory;
++
++    aput-object v15, v13, v14
++
++    invoke-static {v12, v13}, Lcom/google/gson/reflect/TypeToken;->getParameterized(Ljava/lang/reflect/Type;[Ljava/lang/reflect/Type;)Lcom/google/gson/reflect/TypeToken;
++
++    move-result-object v12
+ 
+     invoke-virtual {v12}, Lcom/google/gson/reflect/TypeToken;->getType()Ljava/lang/reflect/Type;
+ 
+@@ -3833,9 +3845,21 @@
+ 
+     move-result-object v4
+ 
+-    new-instance v6, Ls2/a;
++    const-class v6, Ljava/util/List;
++
++    const/4 v13, 0x1
++
++    new-array v13, v13, [Ljava/lang/reflect/Type;
++
++    const/4 v14, 0x0
++
++    const-class v15, Lcom/oplus/camera/sticker/data/BuildInSticker;
++
++    aput-object v15, v13, v14
++
++    invoke-static {v6, v13}, Lcom/google/gson/reflect/TypeToken;->getParameterized(Ljava/lang/reflect/Type;[Ljava/lang/reflect/Type;)Lcom/google/gson/reflect/TypeToken;
+ 
+-    invoke-direct {v6}, Ls2/a;-><init>()V
++    move-result-object v6
+ 
+     invoke-virtual {v6}, Lcom/google/gson/reflect/TypeToken;->getType()Ljava/lang/reflect/Type;
+ 
+@@ -6869,9 +6893,7 @@
+     :cond_4a1
+     sget-object v2, Lcom/oplus/camera/config/ConfigDataBase;->KEY_SUPER_MACRO:Landroid/hardware/camera2/CameraCharacteristics$Key;
+ 
+-    invoke-static {v2}, Lcom/oplus/camera/config/CameraConfig;->getConfigBooleanValue(Landroid/hardware/camera2/CameraCharacteristics$Key;)Z
+-
+-    move-result v2
++    const/4 v2, 0x1
+ 
+     if-eqz v2, :cond_4c7
+ 
+--- a/h2/c.smali	2026-12-26 18:37:18.921313442 +0530
++++ b/h2/c.smali	2026-12-26 16:50:12.928389804 +0530
+@@ -93,12 +93,12 @@
+     return-void
+ 
+     :goto_34
+-    check-cast p0, Lcom/oplus/osense/OsenseResClient;
++    check-cast p0, Lcom/oplus/osense/OsenseResClientCompat;
+ 
+     const-string v0, "IOrmsSetForAndroidTImpl"
+ 
+     :try_start_38
+-    invoke-virtual {p0, v5, v6}, Lcom/oplus/osense/OsenseResClient;->osenseClrSceneAction(J)V
++    invoke-virtual {p0, v5, v6}, Lcom/oplus/osense/OsenseResClientCompat;->osenseClrSceneAction(J)V
+ 
+     new-instance p0, Ljava/lang/StringBuilder;
+ 
+--- a/h2/e.smali	2026-12-26 18:37:18.932406145 +0530
++++ b/h2/e.smali	2026-12-26 16:50:12.928874151 +0530
+@@ -735,7 +735,7 @@
+ 
+     iget-object v1, p0, Lh2/e;->b:Ljava/lang/Object;
+ 
+-    check-cast v1, Lcom/oplus/osense/OsenseResClient;
++    check-cast v1, Lcom/oplus/osense/OsenseResClientCompat;
+ 
+     const/4 v2, 0x0
+ 
+@@ -745,7 +745,7 @@
+ 
+     const-class v1, Lh2/e;
+ 
+-    invoke-static {v1}, Lcom/oplus/osense/OsenseResClient;->get(Ljava/lang/Class;)Lcom/oplus/osense/OsenseResClient;
++    invoke-static {v1}, Lcom/oplus/osense/OsenseResClientCompat;->get(Ljava/lang/Class;)Lcom/oplus/osense/OsenseResClientCompat;
+ 
+     move-result-object v1
+ 
+@@ -766,7 +766,7 @@
+     :cond_1e
+     iget-object p0, p0, Lh2/e;->b:Ljava/lang/Object;
+ 
+-    check-cast p0, Lcom/oplus/osense/OsenseResClient;
++    check-cast p0, Lcom/oplus/osense/OsenseResClientCompat;
+ 
+     move-object v5, p0
+ 
+@@ -781,7 +781,7 @@
+ 
+     invoke-direct {p0, p2, p3, p1}, Lcom/oplus/osense/info/OsenseSaRequest;-><init>(Ljava/lang/String;Ljava/lang/String;I)V
+ 
+-    invoke-virtual {v5, p0}, Lcom/oplus/osense/OsenseResClient;->osenseSetSceneAction(Lcom/oplus/osense/info/OsenseSaRequest;)J
++    invoke-virtual {v5, p0}, Lcom/oplus/osense/OsenseResClientCompat;->osenseSetSceneAction(Lcom/oplus/osense/info/OsenseSaRequest;)J
+ 
+     move-result-wide v6
+ 
+--- a/j2/a.smali	2026-12-26 18:37:18.934648326 +0530
++++ b/j2/a.smali	2026-12-26 18:01:17.842537302 +0530
+@@ -2281,7 +2281,7 @@
+ 
+     iget-object v6, v15, Lj2/y;->e:Ljava/util/ArrayList;
+ 
+-    if-eqz v0, :cond_3f2
++    if-eqz v0, :cond_default_wb
+ 
+     array-length v7, v0
+ 
+@@ -2289,7 +2289,24 @@
+ 
+     if-ge v7, v8, :cond_394
+ 
+-    goto :goto_3f2
++    :cond_default_wb
++    const/4 v7, 0x2
++
++    new-array v0, v7, [I
++
++    const/4 v7, 0x0
++
++    const/16 v8, 0x7d0
++
++    aput v8, v0, v7
++
++    const/4 v7, 0x1
++
++    const/16 v8, 0x1f40
++
++    aput v8, v0, v7
++
++    goto :cond_394
+ 
+     :cond_394
+     new-instance v7, Ljava/lang/StringBuilder;
+@@ -2326,21 +2343,9 @@
+ 
+     if-gtz v0, :cond_3c8
+ 
+-    new-instance v5, Ljava/lang/StringBuilder;
+-
+-    const-string v6, "generateWhiteBalanceValues, return, valueNum: "
+-
+-    invoke-direct {v5, v6}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
+-
+-    invoke-virtual {v5, v0}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+-
+-    invoke-virtual {v5}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+-
+-    move-result-object v0
+-
+-    invoke-static {v4, v0}, Lq1/m;->c(Ljava/lang/String;Ljava/lang/String;)V
++    const/16 v7, 0x7d0
+ 
+-    goto :goto_3f7
++    const/16 v0, 0x3c
+ 
+     :cond_3c8
+     invoke-virtual {v5}, Ljava/util/ArrayList;->clear()V
+--- a/k3/l0.smali	2026-12-26 18:37:18.948115516 +0530
++++ b/k3/l0.smali	2026-12-26 18:35:06.784653539 +0530
+@@ -2187,13 +2187,11 @@
+ 
+     if-ne p1, v0, :cond_a1
+ 
+-    new-instance p1, Landroid/content/Intent;
+-
+-    const-string v0, "oplus.intent.action.APP_OPEN_SOURCE"
++    invoke-virtual {p0}, Landroidx/fragment/app/k;->getActivity()Landroidx/fragment/app/m;
+ 
+-    invoke-direct {p1, v0}, Landroid/content/Intent;-><init>(Ljava/lang/String;)V
++    move-result-object p1
+ 
+-    invoke-virtual {p0, p1}, Landroidx/fragment/app/k;->startActivity(Landroid/content/Intent;)V
++    invoke-static {p1}, Lcom/oplus/osense/AboutGithubCompat;->showDialog(Landroid/app/Activity;)V
+ 
+     goto :goto_c3
+ 
+@@ -2779,6 +2777,14 @@
+ 
+     iput-object v1, p0, Lk3/l0;->V:Lcom/coui/appcompat/preference/COUIJumpPreference;
+ 
++    if-eqz v1, :cond_gh_title_skip
++
++    const-string v4, "GitHub — Badmaneers"
++
++    invoke-virtual {v1, v4}, Landroidx/preference/Preference;->G(Ljava/lang/CharSequence;)V
++
++    :cond_gh_title_skip
++
+     const-string v1, "pref_about_setting_privacy_policy"
+ 
+     invoke-virtual {p0, v1}, Lcom/coui/appcompat/preference/m;->g(Ljava/lang/CharSequence;)Landroidx/preference/Preference;
+--- a/p2/d.smali	2026-12-26 18:37:18.975688014 +0530
++++ b/p2/d.smali	2026-12-26 17:48:56.339500499 +0530
+@@ -1851,17 +1851,13 @@
+ 
+     invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
+ 
+-    iget-object v7, v1, Lp2/d;->d:Ljava/lang/String;
++    iget-object v7, v1, Lp2/d;->e:Ljava/lang/String;
+ 
+     invoke-static {v0, v7, v6}, La/a;->m(Ljava/lang/StringBuilder;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+ 
+     move-result-object v8
+ 
+-    const-string v0, "/data/vendor/camera_dump/"
+-
+-    invoke-static {v0, v6}, La/a;->i(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+-
+-    move-result-object v0
++    move-object v0, v8
+ 
+     new-instance v9, Ljava/lang/StringBuilder;
+ 
+--- a/s1/b.smali	2026-12-26 18:37:19.000192443 +0530
++++ b/s1/b.smali	2026-12-26 17:26:10.184040030 +0530
+@@ -95,21 +95,6 @@
+     monitor-enter v1
+ 
+     :try_start_3f
+-    iget-object v2, v0, Lcom/oplus/camera/bgs/BackgroundServiceManager;->d:Ljava/util/ArrayList;
+-
+-    invoke-virtual {v2}, Ljava/util/ArrayList;->isEmpty()Z
+-
+-    move-result v2
+-
+-    if-eqz v2, :cond_4d
+-
+-    iget-object v2, v0, Lcom/oplus/camera/bgs/BackgroundServiceManager;->e:Ljava/util/ArrayList;
+-
+-    invoke-virtual {v2, p1}, Ljava/util/ArrayList;->add(Ljava/lang/Object;)Z
+-
+-    goto :goto_57
+-
+-    :cond_4d
+     iget-object v2, v0, Lcom/oplus/camera/bgs/BackgroundServiceManager;->e:Ljava/util/ArrayList;
+ 
+     invoke-virtual {v2, p1}, Ljava/util/ArrayList;->add(Ljava/lang/Object;)Z
+--- a/s3/b.smali	2026-12-26 18:37:19.024693189 +0530
++++ b/s3/b.smali	2026-12-26 16:51:36.023232525 +0530
+@@ -11114,7 +11114,7 @@
+ 
+     move-result-object p0
+ 
+-    invoke-static {p0, p1, p3}, Landroid/provider/Settings$System;->putInt(Landroid/content/ContentResolver;Ljava/lang/String;I)Z
++    invoke-static {p0, p1, p3}, Lcom/oplus/osense/SettingsCompat;->putInt(Landroid/content/ContentResolver;Ljava/lang/String;I)Z
+ 
+     goto/16 :goto_ac
+ 
+--- a/t1/g0.smali	2026-12-26 18:37:19.009310587 +0530
++++ b/t1/g0.smali	2026-12-26 18:27:45.998604640 +0530
+@@ -2731,7 +2731,7 @@
+ 
+     iget-object v1, p0, Lt1/i;->L:Lcom/oplus/camera/ui/CameraUIInterface;
+ 
+-    invoke-interface {v1, v0}, Lcom/oplus/camera/ui/CameraUIInterface;->a1(Le3/j;)V
++    goto :goto_32
+ 
+     goto :goto_32
+ 
+--- a/t1/x0.smali	2026-12-26 18:37:19.025937653 +0530
++++ b/t1/x0.smali	2026-12-26 16:51:36.028494978 +0530
+@@ -7486,7 +7486,7 @@
+ 
+     const-string v4, "oplus_is_camera_recording"
+ 
+-    invoke-static {v3, v4, v0}, Landroid/provider/Settings$System;->putInt(Landroid/content/ContentResolver;Ljava/lang/String;I)Z
++    invoke-static {v3, v4, v0}, Lcom/oplus/osense/SettingsCompat;->putInt(Landroid/content/ContentResolver;Ljava/lang/String;I)Z
+ 
+     iget-object v0, v1, Lt1/x0;->B0:Lt1/t0;
+ 
+--- a/u1/b0.smali	2026-12-26 18:37:19.032075769 +0530
++++ b/u1/b0.smali	2026-12-26 18:06:29.919688918 +0530
+@@ -467,6 +467,7 @@
+     invoke-virtual {p0}, Lu1/b0;->A()V
+     :try_end_4b
+     .catch Landroid/hardware/camera2/CameraAccessException; {:try_start_2e .. :try_end_4b} :catch_4c
++    .catch Ljava/lang/IllegalStateException; {:try_start_2e .. :try_end_4b} :catch_4c
+ 
+     goto :goto_61
+ 
+@@ -4212,6 +4213,10 @@
+ 
+     invoke-virtual {p0, v0, v1}, Lu1/b0;->R(Landroid/hardware/camera2/CaptureRequest$Key;Ljava/lang/Object;)V
+ 
++    sget-object v0, Landroid/hardware/camera2/CaptureRequest;->COLOR_CORRECTION_MODE:Landroid/hardware/camera2/CaptureRequest$Key;
++
++    invoke-virtual {p0, v0, v1}, Lu1/b0;->R(Landroid/hardware/camera2/CaptureRequest$Key;Ljava/lang/Object;)V
++
+     iget-object v0, p0, Lu1/b0;->f:Landroid/hardware/camera2/CaptureRequest$Builder;
+ 
+     iget-object v1, p0, Lu1/b0;->c0:Lu1/w;
+@@ -4383,50 +4388,28 @@
+ .method public final S(I)V
+     .registers 5
+ 
+-    sget-boolean v0, Lcom/oplus/camera/util/Util;->f:Z
+-
+     const/4 v1, 0x0
+ 
+-    if-eqz v0, :cond_18
+-
+-    sget-object v0, Landroid/hardware/camera2/CaptureRequest;->CONTROL_AWB_MODE:Landroid/hardware/camera2/CaptureRequest$Key;
+-
+     invoke-static {v1}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+ 
+     move-result-object v2
+ 
+-    invoke-virtual {p0, v0, v2}, Lu1/b0;->R(Landroid/hardware/camera2/CaptureRequest$Key;Ljava/lang/Object;)V
+-
+-    sget-object v0, Lu1/d;->L:Landroid/hardware/camera2/CaptureRequest$Key;
+-
+-    filled-new-array {p1}, [I
+-
+-    move-result-object p1
+-
+-    invoke-virtual {p0, v0, p1}, Lu1/b0;->R(Landroid/hardware/camera2/CaptureRequest$Key;Ljava/lang/Object;)V
+-
+-    goto :goto_2c
+-
+-    :cond_18
+     sget-object v0, Landroid/hardware/camera2/CaptureRequest;->CONTROL_AWB_MODE:Landroid/hardware/camera2/CaptureRequest$Key;
+ 
+-    const/16 v2, 0xa
++    invoke-virtual {p0, v0, v2}, Lu1/b0;->R(Landroid/hardware/camera2/CaptureRequest$Key;Ljava/lang/Object;)V
+ 
+-    invoke-static {v2}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+-
+-    move-result-object v2
++    sget-object v0, Landroid/hardware/camera2/CaptureRequest;->COLOR_CORRECTION_MODE:Landroid/hardware/camera2/CaptureRequest$Key;
+ 
+     invoke-virtual {p0, v0, v2}, Lu1/b0;->R(Landroid/hardware/camera2/CaptureRequest$Key;Ljava/lang/Object;)V
+ 
+-    sget-object v0, Lu1/d;->M:Landroid/hardware/camera2/CaptureRequest$Key;
++    sget-object v0, Landroid/hardware/camera2/CaptureRequest;->COLOR_CORRECTION_GAINS:Landroid/hardware/camera2/CaptureRequest$Key;
+ 
+-    filled-new-array {p1}, [I
++    invoke-static {p1}, Lcom/oplus/osense/ManualWbCompat;->kelvinToGains(I)Landroid/hardware/camera2/params/RggbChannelVector;
+ 
+     move-result-object p1
+ 
+     invoke-virtual {p0, v0, p1}, Lu1/b0;->R(Landroid/hardware/camera2/CaptureRequest$Key;Ljava/lang/Object;)V
+ 
+-    :goto_2c
+     iget-object p1, p0, Lu1/b0;->f:Landroid/hardware/camera2/CaptureRequest$Builder;
+ 
+     iget-object v0, p0, Lu1/b0;->c0:Lu1/w;
+--- a/u1/b.smali	2026-12-26 18:37:19.022205740 +0530
++++ b/u1/b.smali	2026-12-26 17:51:47.550663484 +0530
+@@ -1417,7 +1417,7 @@
+     goto :goto_2b
+ 
+     :cond_2a
+-    const/4 v0, -0x1
++    const/4 v0, 0x3
+ 
+     :goto_2b
+     return v0
+--- a/u1/e.smali	2026-12-26 18:37:19.018874514 +0530
++++ b/u1/e.smali	2026-12-26 17:35:48.669409873 +0530
+@@ -73,274 +73,78 @@
+ .end method
+ 
+ .method public static a(II)Landroid/media/CamcorderProfile;
+-    .registers 20
++    .registers 4
+ 
+-    const/4 v1, 0x0
++    :try_start_0
++    invoke-static {p0, p1}, Landroid/media/CamcorderProfile;->hasProfile(II)Z
+ 
+-    const/4 v0, 0x2
++    move-result v0
+ 
+-    const/4 v2, 0x1
++    if-eqz v0, :cond_b
+ 
+-    const/4 v3, 0x0
++    invoke-static {p0, p1}, Landroid/media/CamcorderProfile;->get(II)Landroid/media/CamcorderProfile;
+ 
+-    :try_start_4
+-    const-class v4, Landroid/media/CamcorderProfile;
+-
+-    const-string v5, "getMtk"
+-
+-    new-array v6, v0, [Ljava/lang/Class;
+-
+-    sget-object v7, Ljava/lang/Integer;->TYPE:Ljava/lang/Class;
+-
+-    aput-object v7, v6, v3
+-
+-    aput-object v7, v6, v2
+-
+-    invoke-virtual {v4, v5, v6}, Ljava/lang/Class;->getMethod(Ljava/lang/String;[Ljava/lang/Class;)Ljava/lang/reflect/Method;
+-
+-    move-result-object v4
+-
+-    new-array v5, v0, [Ljava/lang/Object;
+-
+-    invoke-static/range {p0 .. p0}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+-
+-    move-result-object v6
+-
+-    aput-object v6, v5, v3
+-
+-    invoke-static/range {p1 .. p1}, Lu1/e;->b(I)I
+-
+-    move-result v6
+-
+-    invoke-static {v6}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+-
+-    move-result-object v6
+-
+-    aput-object v6, v5, v2
+-
+-    invoke-virtual {v4, v1, v5}, Ljava/lang/reflect/Method;->invoke(Ljava/lang/Object;[Ljava/lang/Object;)Ljava/lang/Object;
+-
+-    move-result-object v4
+-
+-    check-cast v4, Landroid/media/CamcorderProfile;
+-    :try_end_2c
+-    .catch Ljava/lang/Exception; {:try_start_4 .. :try_end_2c} :catch_2d
+-
+-    return-object v4
+-
+-    :catch_2d
+-    const-string v4, "get(), getMtk method fail, use getMtkCamcorderProfile."
+-
+-    const-string v5, "MtkCamcorderProfile"
+-
+-    invoke-static {v5, v4}, Lq1/m;->h(Ljava/lang/String;Ljava/lang/String;)V
+-
+-    :try_start_34
+-    const-string v4, "android.media.CamcorderProfile"
+-
+-    invoke-static {v4}, Ljava/lang/Class;->forName(Ljava/lang/String;)Ljava/lang/Class;
+-
+-    move-result-object v4
+-
+-    const/16 v6, 0xc
+-
+-    new-array v7, v6, [Ljava/lang/Class;
+-
+-    sget-object v8, Ljava/lang/Integer;->TYPE:Ljava/lang/Class;
+-
+-    aput-object v8, v7, v3
+-
+-    aput-object v8, v7, v2
+-
+-    aput-object v8, v7, v0
+-
+-    const/4 v9, 0x3
+-
+-    aput-object v8, v7, v9
+-
+-    const/4 v10, 0x4
+-
+-    aput-object v8, v7, v10
+-
+-    const/4 v11, 0x5
+-
+-    aput-object v8, v7, v11
+-
+-    const/4 v12, 0x6
+-
+-    aput-object v8, v7, v12
+-
+-    const/4 v13, 0x7
+-
+-    aput-object v8, v7, v13
+-
+-    const/16 v14, 0x8
+-
+-    aput-object v8, v7, v14
+-
+-    const/16 v15, 0x9
+-
+-    aput-object v8, v7, v15
+-
+-    const/16 v16, 0xa
+-
+-    aput-object v8, v7, v16
+-
+-    const/16 v17, 0xb
+-
+-    aput-object v8, v7, v17
+-
+-    invoke-virtual {v4, v7}, Ljava/lang/Class;->getDeclaredConstructor([Ljava/lang/Class;)Ljava/lang/reflect/Constructor;
+-
+-    move-result-object v4
+-
+-    invoke-virtual {v4, v2}, Ljava/lang/reflect/Constructor;->setAccessible(Z)V
+-
+-    new-array v6, v6, [Ljava/lang/Object;
+-
+-    const/16 v7, 0x1e
+-
+-    invoke-static {v7}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+-
+-    move-result-object v8
+-
+-    aput-object v8, v6, v3
+-
+-    invoke-static/range {v16 .. v16}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+-
+-    move-result-object v3
+-
+-    aput-object v3, v6, v2
+-
+-    invoke-static {v0}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+-
+-    move-result-object v2
+-
+-    aput-object v2, v6, v0
+-
+-    invoke-static {v0}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+-
+-    move-result-object v2
+-
+-    aput-object v2, v6, v9
+-
+-    const v2, 0x895440
+-
+-    invoke-static {v2}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+-
+-    move-result-object v2
+-
+-    aput-object v2, v6, v10
+-
+-    invoke-static {v7}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+-
+-    move-result-object v2
+-
+-    aput-object v2, v6, v11
+-
+-    const/16 v2, 0x500
+-
+-    invoke-static {v2}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+-
+-    move-result-object v2
+-
+-    aput-object v2, v6, v12
+-
+-    const/16 v2, 0x2d0
+-
+-    invoke-static {v2}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+-
+-    move-result-object v2
++    move-result-object v0
+ 
+-    aput-object v2, v6, v13
++    return-object v0
+ 
+-    invoke-static {v9}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
++    :cond_b
++    const/4 v0, 0x6
+ 
+-    move-result-object v2
++    invoke-static {p0, v0}, Landroid/media/CamcorderProfile;->hasProfile(II)Z
+ 
+-    aput-object v2, v6, v14
++    move-result v1
+ 
+-    const v2, 0x1f400
++    if-eqz v1, :cond_17
+ 
+-    invoke-static {v2}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
++    invoke-static {p0, v0}, Landroid/media/CamcorderProfile;->get(II)Landroid/media/CamcorderProfile;
+ 
+-    move-result-object v2
++    move-result-object v0
+ 
+-    aput-object v2, v6, v15
++    return-object v0
+ 
+-    const v2, 0xbb80
++    :cond_17
++    const/4 v0, 0x5
+ 
+-    invoke-static {v2}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
++    invoke-static {p0, v0}, Landroid/media/CamcorderProfile;->hasProfile(II)Z
+ 
+-    move-result-object v2
++    move-result v1
+ 
+-    aput-object v2, v6, v16
++    if-eqz v1, :cond_23
+ 
+-    invoke-static {v0}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
++    invoke-static {p0, v0}, Landroid/media/CamcorderProfile;->get(II)Landroid/media/CamcorderProfile;
+ 
+     move-result-object v0
+ 
+-    aput-object v0, v6, v17
++    return-object v0
+ 
+-    invoke-virtual {v4, v6}, Ljava/lang/reflect/Constructor;->newInstance([Ljava/lang/Object;)Ljava/lang/Object;
++    :cond_23
++    const/4 v0, 0x1
+ 
+-    move-result-object v0
+-
+-    check-cast v0, Landroid/media/CamcorderProfile;
+-    :try_end_cb
+-    .catch Ljava/lang/Exception; {:try_start_34 .. :try_end_cb} :catch_cd
++    invoke-static {p0, v0}, Landroid/media/CamcorderProfile;->get(II)Landroid/media/CamcorderProfile;
+ 
+-    move-object v1, v0
++    move-result-object v0
++    :try_end_28
++    .catch Ljava/lang/Exception; {:try_start_0 .. :try_end_28} :catch_29
+ 
+-    goto :goto_e2
++    return-object v0
+ 
+-    :catch_cd
++    :catch_29
+     move-exception v0
+ 
+-    new-instance v2, Ljava/lang/StringBuilder;
+-
+-    const-string v3, " "
+-
+-    invoke-direct {v2, v3}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
+-
+-    invoke-virtual {v2, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/Object;)Ljava/lang/StringBuilder;
++    const-string v1, "MtkCamcorderProfile"
+ 
+-    invoke-virtual {v2}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
++    const-string p0, "CamcorderProfile.get failed"
+ 
+-    move-result-object v2
++    invoke-static {v1, p0, v0}, Lq1/m;->i(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Exception;)V
+ 
+-    invoke-static {v5, v2}, Lq1/m;->j(Ljava/lang/String;Ljava/lang/String;)V
++    const/4 v0, 0x0
+ 
+-    invoke-virtual {v0}, Ljava/lang/Exception;->printStackTrace()V
+-
+-    :goto_e2
+-    return-object v1
++    return-object v0
+ .end method
+ 
+ .method public static b(I)I
+-    .registers 3
+-
+-    sget-object v0, Lu1/e;->a:Ljava/util/HashMap;
+-
+-    invoke-static {p0}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+-
+-    move-result-object v1
+-
+-    invoke-virtual {v0, v1}, Ljava/util/HashMap;->get(Ljava/lang/Object;)Ljava/lang/Object;
+-
+-    move-result-object v0
+-
+-    if-nez v0, :cond_d
+-
+-    goto :goto_13
+-
+-    :cond_d
+-    check-cast v0, Ljava/lang/Integer;
+-
+-    invoke-virtual {v0}, Ljava/lang/Integer;->intValue()I
+-
+-    move-result p0
++    .registers 1
+ 
+-    :goto_13
+     return p0
+ .end method
