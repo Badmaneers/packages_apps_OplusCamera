@@ -23,4 +23,4 @@ Stock Realme `com.oplus.camera` APK split into GitHub-safe chunks (`parts/OplusC
 4. Ensure `com.oplus.camera` is in `vendor.camera.aux.packagelist` (Macro camera ID `3`).
 5. Ensure `/data/vendor/camera_dump` has `chmod 0777` in `init.mt6768.rc` for automatic zero-loss HAL watermarks.
 
-*(Note: `OplusCamera` uses `certificate: "platform"` so Soong signs it with the ROM's platform key. If using `platform_app` SELinux domain, update `sepolicy/vendor/priv_app.te` to `platform_app` if needed.)*
+*(Note: `OplusCamera` uses Soong's default app signing key — `testkey` on userdebug/eng or `releasekey` on signed release builds — and runs in the `priv_app` domain.)*
