@@ -1,0 +1,70 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+OUT="$1"
+SHA_FILE="$2"
+PATCH4="$3"
+PATCH5="$4"
+BAKSMALI_JAR="$5"
+SMALI_JAR="$6"
+D8_BIN="$7"
+ZIPALIGN_BIN="$8"
+COMPAT_JAR="$9"
+PART0="${10}"
+PART1="${11}"
+PART2="${12}"
+
+WORK="$(dirname "$OUT")/_gallery_work"
+rm -rf "$WORK"
+mkdir -p "$WORK/smali4" "$WORK/smali5" "$WORK/dex10"
+
+cat "$PART0" "$PART1" "$PART2" > "$WORK/orig.apk"
+
+expected="$(awk '{print $1}' "$SHA_FILE")"
+actual="$(sha256sum "$WORK/orig.apk" | awk '{print $1}')"
+if [ "$expected" != "$actual" ]; then
+    echo "SHA256 mismatch for OppoGallery2_orig.apk (expected=$expected actual=$actual)" >&2
+    exit 1
+fi
+
+python3 - "$WORK/orig.apk" "$WORK/classes4_orig.dex" "$WORK/classes5_orig.dex" <<'PY'
+import sys, zipfile
+with zipfile.ZipFile(sys.argv[1], "r") as z:
+    with open(sys.argv[2], "wb") as f:
+        f.write(z.read("classes4.dex"))
+    with open(sys.argv[3], "wb") as f:
+        f.write(z.read("classes5.dex"))
+PY
+
+java -jar "$BAKSMALI_JAR" d "$WORK/classes4_orig.dex" -o "$WORK/smali4"
+patch -d "$WORK/smali4" -p1 < "$PATCH4"
+java -jar "$SMALI_JAR" a --api 31 "$WORK/smali4" -o "$WORK/classes4.dex"
+
+java -jar "$BAKSMALI_JAR" d "$WORK/classes5_orig.dex" -o "$WORK/smali5"
+patch -d "$WORK/smali5" -p1 < "$PATCH5"
+java -jar "$SMALI_JAR" a --api 31 "$WORK/smali5" -o "$WORK/classes5.dex"
+
+"$D8_BIN" --min-api 31 --output "$WORK/dex10" "$COMPAT_JAR"
+
+python3 - "$WORK/orig.apk" "$WORK/unsigned.apk" "$WORK/classes4.dex" "$WORK/classes5.dex" "$WORK/dex10/classes.dex" <<'PY'
+import sys, zipfile
+
+orig_apk, out_apk, dex4, dex5, dex10 = sys.argv[1:6]
+
+with zipfile.ZipFile(orig_apk, "r") as zin, zipfile.ZipFile(out_apk, "w") as zout:
+    for info in zin.infolist():
+        if info.filename in ("classes4.dex", "classes5.dex", "classes10.dex"):
+            continue
+        if info.filename.startswith("META-INF/"):
+            continue
+        zout.writestr(info, zin.read(info.filename))
+    with open(dex4, "rb") as f:
+        zout.writestr("classes4.dex", f.read(), zipfile.ZIP_DEFLATED)
+    with open(dex5, "rb") as f:
+        zout.writestr("classes5.dex", f.read(), zipfile.ZIP_DEFLATED)
+    with open(dex10, "rb") as f:
+        zout.writestr("classes10.dex", f.read(), zipfile.ZIP_DEFLATED)
+PY
+
+"$ZIPALIGN_BIN" -f 4 "$WORK/unsigned.apk" "$OUT"
+rm -rf "$WORK"

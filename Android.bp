@@ -27,6 +27,7 @@ java_genrule {
         "OplusCamera_orig.apk.sha256",
         "patches/oplus_camera_fixes.patch",
         "assets/videofilter_lut/*",
+        "tools/repack_camera.sh",
         "tools/baksmali.jar",
         "tools/smali.jar",
         ":oplus_camera_compat{.jar}",
@@ -36,31 +37,19 @@ java_genrule {
         "zipalign",
     ],
     out: ["OplusCamera.apk"],
-    cmd: "set -euo pipefail; " +
-        "WORK=$$(dirname $(out))/_oplus_work; rm -rf $$WORK; mkdir -p $$WORK/smali $$WORK/dex3; " +
-        "cat $(location parts/OplusCamera_orig.apk.part00) " +
+    cmd: "bash $(location tools/repack_camera.sh) " +
+        "$(out) " +
+        "$(location OplusCamera_orig.apk.sha256) " +
+        "$(location patches/oplus_camera_fixes.patch) " +
+        "$(location tools/baksmali.jar) " +
+        "$(location tools/smali.jar) " +
+        "$(location d8) " +
+        "$(location zipalign) " +
+        "$(location :oplus_camera_compat{.jar}) " +
+        "$(location parts/OplusCamera_orig.apk.part00) " +
         "$(location parts/OplusCamera_orig.apk.part01) " +
-        "$(location parts/OplusCamera_orig.apk.part02) > $$WORK/orig.apk; " +
-        "expected=$$(awk '{print $$1}' $(location OplusCamera_orig.apk.sha256)); " +
-        "actual=$$(sha256sum $$WORK/orig.apk | awk '{print $$1}'); " +
-        "[ \"$$expected\" = \"$$actual\" ] || (echo 'SHA256 mismatch for OplusCamera_orig.apk!' && exit 1); " +
-        "python3 -c \"import zipfile; z=zipfile.ZipFile('$$WORK/orig.apk'); open('$$WORK/classes_orig.dex','wb').write(z.read('classes.dex'))\"; " +
-        "java -jar $(location tools/baksmali.jar) d $$WORK/classes_orig.dex -o $$WORK/smali; " +
-        "patch -d $$WORK/smali -p1 < $(location patches/oplus_camera_fixes.patch); " +
-        "java -jar $(location tools/smali.jar) a --api 29 $$WORK/smali -o $$WORK/classes.dex; " +
-        "$(location d8) --min-api 28 --output $$WORK/dex3 $(location :oplus_camera_compat{.jar}); " +
-        "python3 -c \"" +
-        "import zipfile, os\n" +
-        "luts = '$(locations assets/videofilter_lut/*)'.split()\n" +
-        "with zipfile.ZipFile('$$WORK/orig.apk','r') as zin, zipfile.ZipFile('$$WORK/unsigned.apk','w') as zout:\n" +
-        "  [zout.writestr(i, zin.read(i.filename)) for i in zin.infolist() " +
-        "   if i.filename not in ('classes.dex','classes3.dex') and not i.filename.startswith('META-INF/') and not i.filename.startswith('assets/videofilter_lut/')]\n" +
-        "  zout.writestr('classes.dex', open('$$WORK/classes.dex','rb').read(), zipfile.ZIP_DEFLATED)\n" +
-        "  zout.writestr('classes3.dex', open('$$WORK/dex3/classes.dex','rb').read(), zipfile.ZIP_DEFLATED)\n" +
-        "  [zout.writestr('assets/videofilter_lut/' + os.path.basename(p), open(p,'rb').read(), zipfile.ZIP_STORED) for p in luts]" +
-        "\"; " +
-        "$(location zipalign) -f 4 $$WORK/unsigned.apk $(out); " +
-        "rm -rf $$WORK",
+        "$(location parts/OplusCamera_orig.apk.part02) " +
+        "$(locations assets/videofilter_lut/*)",
 }
 
 android_app_import {
@@ -111,6 +100,7 @@ java_genrule {
         "OppoGallery2_orig.apk.sha256",
         "patches/oppo_gallery_classes4.patch",
         "patches/oppo_gallery_classes5.patch",
+        "tools/repack_gallery.sh",
         "tools/baksmali.jar",
         "tools/smali.jar",
         ":oppo_gallery_compat{.jar}",
@@ -120,35 +110,19 @@ java_genrule {
         "zipalign",
     ],
     out: ["OppoGallery2.apk"],
-    cmd: "set -euo pipefail; " +
-        "WORK=$$(dirname $(out))/_gallery_work; rm -rf $$WORK; mkdir -p $$WORK/smali4 $$WORK/smali5 $$WORK/dex10; " +
-        "cat $(location parts/OppoGallery2_orig.apk.part00) " +
+    cmd: "bash $(location tools/repack_gallery.sh) " +
+        "$(out) " +
+        "$(location OppoGallery2_orig.apk.sha256) " +
+        "$(location patches/oppo_gallery_classes4.patch) " +
+        "$(location patches/oppo_gallery_classes5.patch) " +
+        "$(location tools/baksmali.jar) " +
+        "$(location tools/smali.jar) " +
+        "$(location d8) " +
+        "$(location zipalign) " +
+        "$(location :oppo_gallery_compat{.jar}) " +
+        "$(location parts/OppoGallery2_orig.apk.part00) " +
         "$(location parts/OppoGallery2_orig.apk.part01) " +
-        "$(location parts/OppoGallery2_orig.apk.part02) > $$WORK/orig.apk; " +
-        "expected=$$(awk '{print $$1}' $(location OppoGallery2_orig.apk.sha256)); " +
-        "actual=$$(sha256sum $$WORK/orig.apk | awk '{print $$1}'); " +
-        "[ \"$$expected\" = \"$$actual\" ] || (echo 'SHA256 mismatch for OppoGallery2_orig.apk!' && exit 1); " +
-        "python3 -c \"import zipfile; z=zipfile.ZipFile('$$WORK/orig.apk'); " +
-        "open('$$WORK/classes4_orig.dex','wb').write(z.read('classes4.dex')); " +
-        "open('$$WORK/classes5_orig.dex','wb').write(z.read('classes5.dex'))\"; " +
-        "java -jar $(location tools/baksmali.jar) d $$WORK/classes4_orig.dex -o $$WORK/smali4; " +
-        "patch -d $$WORK/smali4 -p1 < $(location patches/oppo_gallery_classes4.patch); " +
-        "java -jar $(location tools/smali.jar) a --api 31 $$WORK/smali4 -o $$WORK/classes4.dex; " +
-        "java -jar $(location tools/baksmali.jar) d $$WORK/classes5_orig.dex -o $$WORK/smali5; " +
-        "patch -d $$WORK/smali5 -p1 < $(location patches/oppo_gallery_classes5.patch); " +
-        "java -jar $(location tools/smali.jar) a --api 31 $$WORK/smali5 -o $$WORK/classes5.dex; " +
-        "$(location d8) --min-api 31 --output $$WORK/dex10 $(location :oppo_gallery_compat{.jar}); " +
-        "python3 -c \"" +
-        "import zipfile\n" +
-        "with zipfile.ZipFile('$$WORK/orig.apk','r') as zin, zipfile.ZipFile('$$WORK/unsigned.apk','w') as zout:\n" +
-        "  [zout.writestr(i, zin.read(i.filename)) for i in zin.infolist() " +
-        "   if i.filename not in ('classes4.dex','classes5.dex','classes10.dex') and not i.filename.startswith('META-INF/')]\n" +
-        "  zout.writestr('classes4.dex', open('$$WORK/classes4.dex','rb').read(), zipfile.ZIP_DEFLATED)\n" +
-        "  zout.writestr('classes5.dex', open('$$WORK/classes5.dex','rb').read(), zipfile.ZIP_DEFLATED)\n" +
-        "  zout.writestr('classes10.dex', open('$$WORK/dex10/classes.dex','rb').read(), zipfile.ZIP_DEFLATED)" +
-        "\"; " +
-        "$(location zipalign) -f 4 $$WORK/unsigned.apk $(out); " +
-        "rm -rf $$WORK",
+        "$(location parts/OppoGallery2_orig.apk.part02)",
 }
 
 android_app_import {
