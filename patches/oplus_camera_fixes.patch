@@ -633,6 +633,19 @@
  
      :cond_3c8
      invoke-virtual {v5}, Ljava/util/ArrayList;->clear()V
+--- a/j2/v.smali	2026-12-26 18:37:18.941340069 +0530
++++ b/j2/v.smali	2026-12-26 19:20:57.343096214 +0530
+@@ -7686,6 +7686,10 @@
+ 
+     move-result-object v3
+ 
++    invoke-static {v3}, Lcom/oplus/osense/DngWriterCompat;->fixDng([B)[B
++
++    move-result-object v3
++
+     iget-object v0, v8, Lj2/v;->K0:Landroid/media/Image;
+ 
+     invoke-virtual {v0}, Landroid/media/Image;->getFormat()I
 --- a/k3/l0.smali	2026-12-26 18:37:18.948115516 +0530
 +++ b/k3/l0.smali	2026-12-26 18:35:06.784653539 +0530
 @@ -2187,13 +2187,11 @@
