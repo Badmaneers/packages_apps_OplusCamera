@@ -1,0 +1,3 @@
+# OplusCamera watermark slogan files (platform-signed app)
+allow platform_app vendor_camera_dump_file:dir rw_dir_perms;
+allow platform_app vendor_camera_dump_file:file create_file_perms;

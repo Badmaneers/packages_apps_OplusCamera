@@ -5,6 +5,19 @@
 soong_namespace {
 }
 
+java_library {
+    name: "oplus_camera_compat",
+    srcs: [
+        "compat/src/**/*.java",
+        "extras_src/**/*.java",
+    ],
+    platform_apis: true,
+    installable: false,
+    dex_preopt: {
+        enabled: false,
+    },
+}
+
 genrule {
     name: "OplusCamera_prebuilt_apk",
     srcs: [
@@ -13,19 +26,49 @@ genrule {
         "parts/OplusCamera_orig.apk.part02",
         "OplusCamera_orig.apk.sha256",
         "patches/oplus_camera_fixes.patch",
-        "tools/build_patched.sh",
+        "assets/videofilter_lut/*",
+        ":oplus_camera_compat{.jar}",
+    ],
+    tools: [
+        "baksmali",
+        "smali",
+        "d8",
+        "zipalign",
     ],
     out: ["OplusCamera.apk"],
-    cmd: "bash $(location tools/build_patched.sh) $(out)",
+    cmd: "set -euo pipefail; " +
+        "WORK=$$(dirname $(out))/_oplus_work; rm -rf $$WORK; mkdir -p $$WORK/smali $$WORK/dex3; " +
+        "cat $(location parts/OplusCamera_orig.apk.part00) " +
+        "$(location parts/OplusCamera_orig.apk.part01) " +
+        "$(location parts/OplusCamera_orig.apk.part02) > $$WORK/orig.apk; " +
+        "expected=$$(awk '{print $$1}' $(location OplusCamera_orig.apk.sha256)); " +
+        "actual=$$(sha256sum $$WORK/orig.apk | awk '{print $$1}'); " +
+        "[ \"$$expected\" = \"$$actual\" ] || (echo 'SHA256 mismatch for OplusCamera_orig.apk!' && exit 1); " +
+        "python3 -c \"import zipfile; z=zipfile.ZipFile('$$WORK/orig.apk'); open('$$WORK/classes_orig.dex','wb').write(z.read('classes.dex'))\"; " +
+        "$(location baksmali) d $$WORK/classes_orig.dex -o $$WORK/smali; " +
+        "(cd $$WORK/smali && patch -p1 < $(location patches/oplus_camera_fixes.patch)); " +
+        "$(location smali) a $$WORK/smali -o $$WORK/classes.dex; " +
+        "$(location d8) --min-api 28 --output $$WORK/dex3 $(location :oplus_camera_compat{.jar}); " +
+        "python3 -c \"" +
+        "import zipfile, os; " +
+        "luts = '$(locations assets/videofilter_lut/*)'.split(); " +
+        "with zipfile.ZipFile('$$WORK/orig.apk','r') as zin, zipfile.ZipFile('$$WORK/unsigned.apk','w') as zout: " +
+        "  [zout.writestr(i, zin.read(i.filename)) for i in zin.infolist() " +
+        "   if i.filename not in ('classes.dex','classes3.dex') and not i.filename.startswith('META-INF/') and not i.filename.startswith('assets/videofilter_lut/')]; " +
+        "  zout.writestr('classes.dex', open('$$WORK/classes.dex','rb').read(), zipfile.ZIP_DEFLATED); " +
+        "  zout.writestr('classes3.dex', open('$$WORK/dex3/classes.dex','rb').read(), zipfile.ZIP_DEFLATED); " +
+        "  [zout.writestr('assets/videofilter_lut/' + os.path.basename(p), open(p,'rb').read(), zipfile.ZIP_STORED) for p in luts]" +
+        "\"; " +
+        "$(location zipalign) -f 4 $$WORK/unsigned.apk $(out); " +
+        "rm -rf $$WORK",
 }
 
 android_app_import {
     name: "OplusCamera",
     apk: ":OplusCamera_prebuilt_apk",
-    presigned: true,
+    certificate: "platform",
     privileged: true,
     system_ext_specific: true,
-    preprocessed: true,
     dex_preopt: {
         enabled: false,
     },
