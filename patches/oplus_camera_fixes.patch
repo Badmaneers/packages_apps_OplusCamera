@@ -771,8 +771,8 @@ diff -ruN smali_orig/t1/g0.smali smali1/t1/g0.smali
  
 diff -ruN smali_orig/t1/i.smali smali1/t1/i.smali
 --- smali_orig/t1/i.smali	2026-12-26 18:37:19.018606755 +0530
-+++ smali1/t1/i.smali	2026-12-26 19:37:07.171145900 +0530
-@@ -14161,6 +14161,17 @@
++++ smali1/t1/i.smali	2026-12-26 19:40:25.545604762 +0530
+@@ -14161,8 +14161,22 @@
  
      move-object/from16 v11, p0
  
@@ -782,14 +782,19 @@ diff -ruN smali_orig/t1/i.smali smali1/t1/i.smali
 +
 +    move-result v0
 +
-+    if-eqz v0, :cond_skip_raw_jpg
++    if-eqz v0, :cond_keep_raw_jpg
 +
-+    return-void
++    const/4 v12, 0x0
 +
-+    :cond_skip_raw_jpg
++    goto :cond_after_skip_flag
++
++    :cond_keep_raw_jpg
      move/from16 v12, p5
  
++    :cond_after_skip_flag
      move/from16 v13, p6
+ 
+     const/4 v0, 0x0
 diff -ruN smali_orig/t1/x0.smali smali1/t1/x0.smali
 --- smali_orig/t1/x0.smali	2026-12-26 18:37:19.025937653 +0530
 +++ smali1/t1/x0.smali	2026-12-26 16:51:36.028494978 +0530
