@@ -17,7 +17,7 @@ PART2="${13}"
 
 WORK="$(dirname "$OUT")/_gallery_work"
 rm -rf "$WORK"
-mkdir -p "$WORK/smali4" "$WORK/smali5" "$WORK/dex10"
+mkdir -p "$WORK/smali4" "$WORK/smali5" "$WORK/smali6" "$WORK/dex10"
 
 cat "$PART0" "$PART1" "$PART2" > "$WORK/orig.apk"
 
@@ -28,7 +28,7 @@ if [ "$expected" != "$actual" ]; then
     exit 1
 fi
 
-python3 - "$WORK/orig.apk" "$WORK/classes4_orig.dex" "$WORK/classes5_orig.dex" "$WORK/AndroidManifest_orig.xml" <<'PY'
+python3 - "$WORK/orig.apk" "$WORK/classes4_orig.dex" "$WORK/classes5_orig.dex" "$WORK/classes6_orig.dex" "$WORK/AndroidManifest_orig.xml" <<'PY'
 import sys, zipfile
 with zipfile.ZipFile(sys.argv[1], "r") as z:
     with open(sys.argv[2], "wb") as f:
@@ -36,6 +36,8 @@ with zipfile.ZipFile(sys.argv[1], "r") as z:
     with open(sys.argv[3], "wb") as f:
         f.write(z.read("classes5.dex"))
     with open(sys.argv[4], "wb") as f:
+        f.write(z.read("classes6.dex"))
+    with open(sys.argv[5], "wb") as f:
         f.write(z.read("AndroidManifest.xml"))
 PY
 
@@ -49,16 +51,20 @@ java -jar "$BAKSMALI_JAR" d -j 1 "$WORK/classes5_orig.dex" -o "$WORK/smali5"
 patch -d "$WORK/smali5" -p1 < "$PATCH5"
 java -jar "$SMALI_JAR" a -j 1 --api 31 "$WORK/smali5" -o "$WORK/classes5.dex"
 
+java -jar "$BAKSMALI_JAR" d -j 1 "$WORK/classes6_orig.dex" -o "$WORK/smali6"
+rm -f "$WORK/smali6/com/oplus/resolver/OplusGalleryLoadIconHelper.smali"
+java -jar "$SMALI_JAR" a -j 1 --api 31 "$WORK/smali6" -o "$WORK/classes6.dex"
+
 "$D8_BIN" --min-api 31 --output "$WORK/dex10" "$COMPAT_JAR"
 
-python3 - "$WORK/orig.apk" "$WORK/unsigned.apk" "$WORK/classes4.dex" "$WORK/classes5.dex" "$WORK/dex10/classes.dex" "$WORK/AndroidManifest.xml" <<'PY'
+python3 - "$WORK/orig.apk" "$WORK/unsigned.apk" "$WORK/classes4.dex" "$WORK/classes5.dex" "$WORK/classes6.dex" "$WORK/dex10/classes.dex" "$WORK/AndroidManifest.xml" <<'PY'
 import sys, zipfile
 
-orig_apk, out_apk, dex4, dex5, dex10, manifest = sys.argv[1:7]
+orig_apk, out_apk, dex4, dex5, dex6, dex10, manifest = sys.argv[1:8]
 
 with zipfile.ZipFile(orig_apk, "r") as zin, zipfile.ZipFile(out_apk, "w") as zout:
     for info in zin.infolist():
-        if info.filename in ("classes4.dex", "classes5.dex", "classes10.dex", "AndroidManifest.xml"):
+        if info.filename in ("classes4.dex", "classes5.dex", "classes6.dex", "classes10.dex", "AndroidManifest.xml"):
             continue
         if info.filename.startswith("META-INF/"):
             continue
@@ -69,6 +75,8 @@ with zipfile.ZipFile(orig_apk, "r") as zin, zipfile.ZipFile(out_apk, "w") as zou
         zout.writestr("classes4.dex", f.read(), zipfile.ZIP_DEFLATED)
     with open(dex5, "rb") as f:
         zout.writestr("classes5.dex", f.read(), zipfile.ZIP_DEFLATED)
+    with open(dex6, "rb") as f:
+        zout.writestr("classes6.dex", f.read(), zipfile.ZIP_DEFLATED)
     with open(dex10, "rb") as f:
         zout.writestr("classes10.dex", f.read(), zipfile.ZIP_DEFLATED)
 PY

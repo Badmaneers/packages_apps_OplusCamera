@@ -33,6 +33,10 @@ public class OplusGalleryLoadIconHelper {
         CharSequence labelCs = info.loadLabel(pkgMgr);
         String label = labelCs != null ? labelCs.toString() : "";
         Drawable icon = info.loadIcon(pkgMgr);
-        return new OplusItem(label, label, icon);
+        OplusItem item = new OplusItem();
+        item.setLabel(label);
+        item.setText(label);
+        item.setIcon(icon);
+        return item;
     }
 }
