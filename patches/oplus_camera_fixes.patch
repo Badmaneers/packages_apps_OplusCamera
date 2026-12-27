@@ -2085,3 +2085,29 @@ diff -ruN smali_orig/u2/a.smali smali1/u2/a.smali
 -    return v0
 +    return p0
  .end method
+diff -ruN smali_orig/u1/s.smali smali1/u1/s.smali
+--- smali_orig/u1/s.smali
++++ smali1/u1/s.smali
+@@ -147,6 +147,22 @@
+     :try_end_64
+     .catch Landroid/hardware/camera2/CameraAccessException; {:try_start_7 .. :try_end_64} :catch_1a
+     .catch Ljava/lang/SecurityException; {:try_start_7 .. :try_end_64} :catch_18
++    .catch Ljava/lang/IllegalArgumentException; {:try_start_7 .. :try_end_64} :catch_illegal_arg
++
++    goto :goto_80
++
++    :catch_illegal_arg
++    move-exception p0
++
++    invoke-virtual {p0}, Ljava/lang/Throwable;->printStackTrace()V
++
++    invoke-virtual {v2}, Lu1/b0;->E()V
++
++    if-eqz v1, :cond_80
++
++    check-cast v1, Lq1/u;
++
++    invoke-virtual {v1, v3}, Lq1/u;->j(Z)V
+ 
+     goto :goto_80
+ 
