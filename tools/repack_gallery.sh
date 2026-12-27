@@ -5,14 +5,15 @@ OUT="$1"
 SHA_FILE="$2"
 PATCH4="$3"
 PATCH5="$4"
-BAKSMALI_JAR="$5"
-SMALI_JAR="$6"
-D8_BIN="$7"
-ZIPALIGN_BIN="$8"
-COMPAT_JAR="$9"
-PART0="${10}"
-PART1="${11}"
-PART2="${12}"
+AXML_ADD_PERM="$5"
+BAKSMALI_JAR="$6"
+SMALI_JAR="$7"
+D8_BIN="$8"
+ZIPALIGN_BIN="$9"
+COMPAT_JAR="${10}"
+PART0="${11}"
+PART1="${12}"
+PART2="${13}"
 
 WORK="$(dirname "$OUT")/_gallery_work"
 rm -rf "$WORK"
@@ -27,14 +28,18 @@ if [ "$expected" != "$actual" ]; then
     exit 1
 fi
 
-python3 - "$WORK/orig.apk" "$WORK/classes4_orig.dex" "$WORK/classes5_orig.dex" <<'PY'
+python3 - "$WORK/orig.apk" "$WORK/classes4_orig.dex" "$WORK/classes5_orig.dex" "$WORK/AndroidManifest_orig.xml" <<'PY'
 import sys, zipfile
 with zipfile.ZipFile(sys.argv[1], "r") as z:
     with open(sys.argv[2], "wb") as f:
         f.write(z.read("classes4.dex"))
     with open(sys.argv[3], "wb") as f:
         f.write(z.read("classes5.dex"))
+    with open(sys.argv[4], "wb") as f:
+        f.write(z.read("AndroidManifest.xml"))
 PY
+
+python3 "$AXML_ADD_PERM" "$WORK/AndroidManifest_orig.xml" "$WORK/AndroidManifest.xml" android.permission.WRITE_MEDIA_STORAGE
 
 java -jar "$BAKSMALI_JAR" d -j 1 "$WORK/classes4_orig.dex" -o "$WORK/smali4"
 patch -d "$WORK/smali4" -p1 < "$PATCH4"
@@ -46,18 +51,20 @@ java -jar "$SMALI_JAR" a -j 1 --api 31 "$WORK/smali5" -o "$WORK/classes5.dex"
 
 "$D8_BIN" --min-api 31 --output "$WORK/dex10" "$COMPAT_JAR"
 
-python3 - "$WORK/orig.apk" "$WORK/unsigned.apk" "$WORK/classes4.dex" "$WORK/classes5.dex" "$WORK/dex10/classes.dex" <<'PY'
+python3 - "$WORK/orig.apk" "$WORK/unsigned.apk" "$WORK/classes4.dex" "$WORK/classes5.dex" "$WORK/dex10/classes.dex" "$WORK/AndroidManifest.xml" <<'PY'
 import sys, zipfile
 
-orig_apk, out_apk, dex4, dex5, dex10 = sys.argv[1:6]
+orig_apk, out_apk, dex4, dex5, dex10, manifest = sys.argv[1:7]
 
 with zipfile.ZipFile(orig_apk, "r") as zin, zipfile.ZipFile(out_apk, "w") as zout:
     for info in zin.infolist():
-        if info.filename in ("classes4.dex", "classes5.dex", "classes10.dex"):
+        if info.filename in ("classes4.dex", "classes5.dex", "classes10.dex", "AndroidManifest.xml"):
             continue
         if info.filename.startswith("META-INF/"):
             continue
         zout.writestr(info, zin.read(info.filename))
+    with open(manifest, "rb") as f:
+        zout.writestr("AndroidManifest.xml", f.read(), zipfile.ZIP_DEFLATED)
     with open(dex4, "rb") as f:
         zout.writestr("classes4.dex", f.read(), zipfile.ZIP_DEFLATED)
     with open(dex5, "rb") as f:

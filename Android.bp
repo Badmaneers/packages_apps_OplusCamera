@@ -102,6 +102,7 @@ java_genrule {
         "OppoGallery2_orig.apk.sha256",
         "patches/oppo_gallery_classes4.patch",
         "patches/oppo_gallery_classes5.patch",
+        "tools/axml_add_perm.py",
         "tools/repack_gallery.sh",
         "tools/baksmali.jar",
         "tools/smali.jar",
@@ -117,6 +118,7 @@ java_genrule {
         "$(location OppoGallery2_orig.apk.sha256) " +
         "$(location patches/oppo_gallery_classes4.patch) " +
         "$(location patches/oppo_gallery_classes5.patch) " +
+        "$(location tools/axml_add_perm.py) " +
         "$(location tools/baksmali.jar) " +
         "$(location tools/smali.jar) " +
         "$(location d8) " +
@@ -142,14 +144,14 @@ android_app_import {
         "Photos",
     ],
     required: [
-        "oppo_gallery_appops.rc",
+        "privapp-permissions-com.coloros.gallery3d.xml",
     ],
 }
 
 prebuilt_etc {
-    name: "oppo_gallery_appops.rc",
+    name: "privapp-permissions-com.coloros.gallery3d.xml",
     system_ext_specific: true,
-    sub_dir: "init",
-    src: "oppo_gallery_appops.rc",
+    sub_dir: "permissions",
+    src: "privapp-permissions-com.coloros.gallery3d.xml",
     filename_from_src: true,
 }
