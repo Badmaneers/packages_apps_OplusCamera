@@ -4,15 +4,16 @@ set -euo pipefail
 OUT="$1"
 SHA_FILE="$2"
 PATCH_FILE="$3"
-BAKSMALI_JAR="$4"
-SMALI_JAR="$5"
-D8_BIN="$6"
-ZIPALIGN_BIN="$7"
-COMPAT_JAR="$8"
-PART0="$9"
-PART1="${10}"
-PART2="${11}"
-shift 11
+APPLY_PATCH="$4"
+BAKSMALI_JAR="$5"
+SMALI_JAR="$6"
+D8_BIN="$7"
+ZIPALIGN_BIN="$8"
+COMPAT_JAR="$9"
+PART0="${10}"
+PART1="${11}"
+PART2="${12}"
+shift 12
 
 WORK="$(dirname "$OUT")/_oplus_work"
 rm -rf "$WORK"
@@ -35,7 +36,7 @@ with zipfile.ZipFile(sys.argv[1], "r") as z:
 PY
 
 java -jar "$BAKSMALI_JAR" d -j 1 "$WORK/classes_orig.dex" -o "$WORK/smali"
-patch -d "$WORK/smali" -p1 < "$PATCH_FILE"
+python3 "$APPLY_PATCH" "$WORK/smali" "$PATCH_FILE"
 java -jar "$SMALI_JAR" a -j 1 --api 29 "$WORK/smali" -o "$WORK/classes.dex"
 "$D8_BIN" --min-api 28 --output "$WORK/dex3" "$COMPAT_JAR"
 

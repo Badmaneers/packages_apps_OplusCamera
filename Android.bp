@@ -27,6 +27,7 @@ java_genrule {
         "OplusCamera_orig.apk.sha256",
         "patches/oplus_camera_fixes.patch",
         "assets/videofilter_lut/*",
+        "tools/apply_patch.py",
         "tools/repack_camera.sh",
         "tools/baksmali.jar",
         "tools/smali.jar",
@@ -41,6 +42,7 @@ java_genrule {
         "$(out) " +
         "$(location OplusCamera_orig.apk.sha256) " +
         "$(location patches/oplus_camera_fixes.patch) " +
+        "$(location tools/apply_patch.py) " +
         "$(location tools/baksmali.jar) " +
         "$(location tools/smali.jar) " +
         "$(location d8) " +
