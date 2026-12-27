@@ -20,13 +20,35 @@ public class SystemProperties {
 
     public static String get(String key) {
         Object value = invoke("get", new Object[]{key}, new Class<?>[]{String.class});
-        return value instanceof String ? (String) value : "";
+        String result = value instanceof String ? (String) value : "";
+        return result.isEmpty() ? fallbackFor(key) : result;
     }
 
     public static String get(String key, String def) {
         Object value = invoke("get", new Object[]{key, def},
                 new Class<?>[]{String.class, String.class});
-        return value instanceof String ? (String) value : def;
+        String result = value instanceof String ? (String) value : def;
+        return result == null || result.isEmpty() ? fallbackFor(key) : result;
+    }
+
+    /**
+     * ColorOS exposes its ROM version through ro.build.version.oplusrom/opporom.
+     * AOSP-based ROMs leave both unset, which breaks services that require a
+     * non-empty oplusOSVersion header (e.g. AI Unit model downloads).
+     */
+    private static String fallbackFor(String key) {
+        if ("ro.build.version.oplusrom".equals(key) || "ro.build.version.opporom".equals(key)) {
+            String release = android.os.Build.VERSION.RELEASE;
+            if (release != null && !release.isEmpty()) {
+                return release;
+            }
+            String display = android.os.Build.DISPLAY;
+            if (display != null && !display.isEmpty()) {
+                return display;
+            }
+            return "ColorOS";
+        }
+        return "";
     }
 
     public static boolean getBoolean(String key, boolean def) {
