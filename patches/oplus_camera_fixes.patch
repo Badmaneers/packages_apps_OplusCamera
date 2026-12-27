@@ -382,7 +382,9 @@ diff -ruN smali_orig/com/oplus/camera/professional/a.smali smali1/com/oplus/came
      invoke-virtual {p0, p1, v0, v2}, Lcom/oplus/camera/professional/a;->v(IILjava/lang/String;)V
  
      :goto_7a
-@@ -2500,6 +2519,14 @@
+@@ -2498,10 +2517,18 @@
+ 
+     invoke-virtual {p1}, Lj2/b;->getParameterValueList()Ljava/util/ArrayList;
  
      move-result-object p1
  
@@ -397,6 +399,8 @@ diff -ruN smali_orig/com/oplus/camera/professional/a.smali smali1/com/oplus/came
      invoke-virtual {p1, p2}, Ljava/util/ArrayList;->get(I)Ljava/lang/Object;
  
      move-result-object p1
+ 
+     check-cast p1, Ljava/lang/String;
 diff -ruN smali_orig/com/oplus/camera/util/Util.smali smali1/com/oplus/camera/util/Util.smali
 --- smali_orig/com/oplus/camera/util/Util.smali	2026-12-26 18:37:18.871356247 +0530
 +++ smali1/com/oplus/camera/util/Util.smali	2026-12-26 18:22:09.914279958 +0530
