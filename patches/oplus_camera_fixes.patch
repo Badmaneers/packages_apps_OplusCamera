@@ -689,29 +689,6 @@ diff -ruN smali_orig/k3/l0.smali smali1/k3/l0.smali
      const-string v1, "pref_about_setting_privacy_policy"
  
      invoke-virtual {p0, v1}, Lcom/coui/appcompat/preference/m;->g(Ljava/lang/CharSequence;)Landroidx/preference/Preference;
-diff -ruN smali_orig/p2/d.smali smali1/p2/d.smali
---- smali_orig/p2/d.smali
-+++ smali1/p2/d.smali
-@@ -1851,17 +1851,13 @@
- 
-     invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
- 
--    iget-object v7, v1, Lp2/d;->d:Ljava/lang/String;
-+    iget-object v7, v1, Lp2/d;->e:Ljava/lang/String;
- 
-     invoke-static {v0, v7, v6}, La/a;->m(Ljava/lang/StringBuilder;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
- 
-     move-result-object v8
- 
--    const-string v0, "/data/vendor/camera_dump/"
--
--    invoke-static {v0, v6}, La/a;->i(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
--
--    move-result-object v0
-+    move-object v0, v8
- 
-     new-instance v9, Ljava/lang/StringBuilder;
- 
 diff -ruN smali_orig/q1/t0.smali smali1/q1/t0.smali
 --- smali_orig/q1/t0.smali
 +++ smali1/q1/t0.smali
