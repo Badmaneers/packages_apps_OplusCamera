@@ -9,4 +9,5 @@ PRODUCT_PACKAGES += \
     OplusCamera \
     OppoGallery2 \
     privapp-permissions-com.coloros.gallery3d.xml \
+    default-permissions-com.coloros.gallery3d.xml \
     privapp-permissions-com.oplus.camera.xml

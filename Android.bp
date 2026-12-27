@@ -157,3 +157,11 @@ prebuilt_etc {
     src: "privapp-permissions-com.coloros.gallery3d.xml",
     filename_from_src: true,
 }
+
+prebuilt_etc {
+    name: "default-permissions-com.coloros.gallery3d.xml",
+    system_ext_specific: true,
+    sub_dir: "default-permissions",
+    src: "default-permissions-com.coloros.gallery3d.xml",
+    filename_from_src: true,
+}
