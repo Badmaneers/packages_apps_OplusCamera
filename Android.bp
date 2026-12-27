@@ -141,4 +141,15 @@ android_app_import {
         "Glimpse",
         "Photos",
     ],
+    required: [
+        "oppo_gallery_appops.rc",
+    ],
+}
+
+prebuilt_etc {
+    name: "oppo_gallery_appops.rc",
+    system_ext_specific: true,
+    sub_dir: "init",
+    src: "oppo_gallery_appops.rc",
+    filename_from_src: true,
 }
