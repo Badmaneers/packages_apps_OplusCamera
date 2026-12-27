@@ -36,13 +36,13 @@ with zipfile.ZipFile(sys.argv[1], "r") as z:
         f.write(z.read("classes5.dex"))
 PY
 
-java -jar "$BAKSMALI_JAR" d "$WORK/classes4_orig.dex" -o "$WORK/smali4"
+java -jar "$BAKSMALI_JAR" d -j 1 "$WORK/classes4_orig.dex" -o "$WORK/smali4"
 patch -d "$WORK/smali4" -p1 < "$PATCH4"
-java -jar "$SMALI_JAR" a --api 31 "$WORK/smali4" -o "$WORK/classes4.dex"
+java -jar "$SMALI_JAR" a -j 1 --api 31 "$WORK/smali4" -o "$WORK/classes4.dex"
 
-java -jar "$BAKSMALI_JAR" d "$WORK/classes5_orig.dex" -o "$WORK/smali5"
+java -jar "$BAKSMALI_JAR" d -j 1 "$WORK/classes5_orig.dex" -o "$WORK/smali5"
 patch -d "$WORK/smali5" -p1 < "$PATCH5"
-java -jar "$SMALI_JAR" a --api 31 "$WORK/smali5" -o "$WORK/classes5.dex"
+java -jar "$SMALI_JAR" a -j 1 --api 31 "$WORK/smali5" -o "$WORK/classes5.dex"
 
 "$D8_BIN" --min-api 31 --output "$WORK/dex10" "$COMPAT_JAR"
 

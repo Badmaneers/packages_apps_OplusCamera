@@ -34,9 +34,9 @@ with zipfile.ZipFile(sys.argv[1], "r") as z:
         f.write(z.read("classes.dex"))
 PY
 
-java -jar "$BAKSMALI_JAR" d "$WORK/classes_orig.dex" -o "$WORK/smali"
+java -jar "$BAKSMALI_JAR" d -j 1 "$WORK/classes_orig.dex" -o "$WORK/smali"
 patch -d "$WORK/smali" -p1 < "$PATCH_FILE"
-java -jar "$SMALI_JAR" a --api 29 "$WORK/smali" -o "$WORK/classes.dex"
+java -jar "$SMALI_JAR" a -j 1 --api 29 "$WORK/smali" -o "$WORK/classes.dex"
 "$D8_BIN" --min-api 28 --output "$WORK/dex3" "$COMPAT_JAR"
 
 python3 - "$WORK/orig.apk" "$WORK/unsigned.apk" "$WORK/classes.dex" "$WORK/dex3/classes.dex" "$@" <<'PY'
