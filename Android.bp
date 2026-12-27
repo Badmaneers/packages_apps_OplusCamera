@@ -102,6 +102,7 @@ java_genrule {
         "OppoGallery2_orig.apk.sha256",
         "patches/oppo_gallery_classes4.patch",
         "patches/oppo_gallery_classes5.patch",
+        "tools/apply_patch.py",
         "tools/axml_add_perm.py",
         "tools/repack_gallery.sh",
         "tools/baksmali.jar",
@@ -118,6 +119,7 @@ java_genrule {
         "$(location OppoGallery2_orig.apk.sha256) " +
         "$(location patches/oppo_gallery_classes4.patch) " +
         "$(location patches/oppo_gallery_classes5.patch) " +
+        "$(location tools/apply_patch.py) " +
         "$(location tools/axml_add_perm.py) " +
         "$(location tools/baksmali.jar) " +
         "$(location tools/smali.jar) " +
