@@ -12,10 +12,11 @@ def apply_patch(root: str, patch_path: str) -> None:
     n = len(lines)
     while i < n:
         line = lines[i]
-        if not line.startswith("diff "):
+        if not line.startswith(("diff ", "--- ")):
             i += 1
             continue
-        i += 1
+        if line.startswith("diff "):
+            i += 1
         rel_path = None
         while i < n and not lines[i].startswith("@@"):
             if lines[i].startswith("+++ "):
@@ -42,7 +43,7 @@ def apply_patch(root: str, patch_path: str) -> None:
 
             old_block = []
             new_block = []
-            while i < n and not lines[i].startswith(("@@", "diff ")):
+            while i < n and not lines[i].startswith(("@@", "diff ", "--- ")):
                 hl = lines[i]
                 if hl.startswith("\\"):
                     i += 1
