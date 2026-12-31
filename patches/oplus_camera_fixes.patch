@@ -695,6 +695,53 @@ diff -ruN smali_orig/k3/l0.smali smali1/k3/l0.smali
      const-string v1, "pref_about_setting_privacy_policy"
  
      invoke-virtual {p0, v1}, Lcom/coui/appcompat/preference/m;->g(Ljava/lang/CharSequence;)Landroidx/preference/Preference;
+diff -ruN smali_orig/p2/e.smali smali1/p2/e.smali
+--- smali_orig/p2/e.smali
++++ smali1/p2/e.smali
+@@ -381,19 +381,17 @@
+ 
+     move-result-object v3
+ 
+-    iget-object v4, v0, Lp2/d;->y:Lcom/oplus/camera/ComboPreferences;
+-
+-    const-string v5, "pref_watermark_device"
+-
+     const/4 v6, 0x0
+ 
+-    invoke-virtual {v4, v5, v6}, Lcom/oplus/camera/ComboPreferences;->getBoolean(Ljava/lang/String;Z)Z
++    const-string v5, "pref_slogan_device_key"
++
++    invoke-virtual {v0, v5}, Lp2/d;->k(Ljava/lang/String;)Z
+ 
+     move-result v5
+ 
+-    const-string v7, "pref_watermark_time"
+-
+-    invoke-virtual {v4, v7, v6}, Lcom/oplus/camera/ComboPreferences;->getBoolean(Ljava/lang/String;Z)Z
++    const-string v7, "pref_slogan_time_key"
++
++    invoke-virtual {v0, v7}, Lp2/d;->k(Ljava/lang/String;)Z
+ 
+     move-result v4
+ 
+@@ -405,7 +403,7 @@
+ 
+     xor-int/2addr v7, v8
+ 
+-    const-string v9, "pref_slogan_apply_photo_key"
++    const-string v9, "pref_camera_slogan_key"
+ 
+     invoke-virtual {v0, v9}, Lp2/d;->k(Ljava/lang/String;)Z
+ 
+@@ -417,7 +415,7 @@
+ 
+     move-result v10
+ 
+-    const-string v11, "pref_watermark_function_key"
++    const-string v11, "pref_camera_slogan_key"
+ 
+     invoke-virtual {v0, v11}, Lp2/d;->k(Ljava/lang/String;)Z
+ 
 diff -ruN smali_orig/q1/t0.smali smali1/q1/t0.smali
 --- smali_orig/q1/t0.smali
 +++ smali1/q1/t0.smali
